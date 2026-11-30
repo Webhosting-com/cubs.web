@@ -1,6 +1,6 @@
 """Add a spotlight and/or blog post to index.html.
 python3 tools/add_to_site.py spotlight spot.json   -> appends to SPOTLIGHTS
-  spot.json: {"name","handle" (no @),"bio","photo" and "photo2" (data:image/... URL or path to a jpg; give both so both frames fill; saved to img/ as files),"pos":"50% 30%","pos2",
+  spot.json: {"name","handle" (no @),"bio","photo" and "photo2" (data:image/... URL or path to a jpg; give both so both frames fill; saved to img/ as files),"pos":"50% 30%","pos2", optional "num" (Instagram spotlight number) and "liveFrom" (ISO time the Instagram post goes out; hidden on the site until then),
               "release": {"url","verb","title","by"} or null}
 python3 tools/add_to_site.py post post.json        -> adds to the top of POSTS
   post.json: {"title","date":"YYYY-MM-DD","tag","excerpt","url"}"""
@@ -26,7 +26,8 @@ if kind == 'spotlight':
     else: print('WARNING: only one photo given, second frame will be empty', file=sys.stderr)
     if J(d['name']) in s.split('const SPOTLIGHTS')[1].split('\n];')[0]: sys.exit('already on the site')
     rel = d.get('release')
-    entry = ('  { name: %s, handle: %s, bio: %s,\n    photos: [%s],\n    release: %s },\n'
+    extra = ''.join(', %s: %s' % (k, J(d[k])) for k in ('num', 'liveFrom') if d.get(k))
+    entry = (('  { name: %s' + extra.replace('%', '%%') + ', handle: %s, bio: %s,\n    photos: [%s],\n    release: %s },\n')
              % (J(d['name']), J(d['handle'].lstrip('@')), J(d.get('bio', '')), ', '.join('{ src: %s, pos: %s }' % (J(a), J(b)) for a, b in phs),
                 J(rel) if rel else "{ url: 'https://instagram.com/" + d['handle'].lstrip('@') + "', verb: 'Follow', title: '@" + d['handle'].lstrip('@') + "', by: 'Instagram' }"))
     a = s.index('const SPOTLIGHTS'); b = s.index('\n];', a)
