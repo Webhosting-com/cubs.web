@@ -767,6 +767,7 @@ const POSTS = [
 ];
 
 // Artist spotlights, in order. Fill in a slot by adding name, handle, bio and up to two photos.
+// Optional: num (spotlight number, to match Instagram) and liveFrom (ISO time; hidden on the site until then, e.g. until its Instagram post goes out).
 const SPOTLIGHTS = [
   { name: 'Eze', handle: 'ezeunaa', bio: "Born and raised in South London. Ezeunaa is a multitalented artist, blending wave and rap with the cultural influence of his African and Caribbean dual heritage.",
     photos: [{ src: 'img/c34b82f45144.jpg', pos: '50% 22%' }, { src: 'img/64b8971d82ad.jpg', pos: '50% 15%' }],
@@ -778,9 +779,9 @@ const SPOTLIGHTS = [
     release: { label: 'Credits', url: 'https://genius.com/artists/Ayetm', verb: 'View', title: 'Ayetm on Genius', by: 'Production credits' } },
   { name: '1ayjay', handle: '1ayjay', bio: '', photos: [{ src: 'img/4e001b42c083.jpg', pos: '45% 45%' }, { src: 'img/381f55b1e3a8.jpg', pos: '50% 55%' }],
     release: { url: 'https://linktr.ee/1ayjay', verb: 'Listen to', title: '1ayjay', by: 'All music & links' } },
-  { name: 'Elje', handle: 'elje.official', bio: "Elje, an emerging artist making waves in the UK music scene with her distinctive blend of silky vocals and exhilarating beats. Her breakthrough single \"Bout To Lose It\" became a viral sensation with over 18,000 TikTok creations, leading to partnerships with major brands including BMW, Clarins US, and H&M.\n\nHer meteoric rise has seen collaborations with industry heavyweights Toddla T, Voltage, Clipz, and Ghosty. Notable achievements include BBC Radio 1's Introducing Track of the Week for \"Was It Enough,\" BBC 1XTRA's Track of the Week for \"See Through,\" and recognition as one of Rebecca Judd's Ascending Artists on Apple Music.", photos: [{ src: 'img/30b84bf4e7c6.jpg', pos: '50% 25%' }, { src: 'img/2a7170693aef.jpg', pos: '50% 28%' }],
+  { name: 'Elje', num: 5, liveFrom: '2026-12-09T18:00:00Z', handle: 'elje.official', bio: "Elje, an emerging artist making waves in the UK music scene with her distinctive blend of silky vocals and exhilarating beats. Her breakthrough single \"Bout To Lose It\" became a viral sensation with over 18,000 TikTok creations, leading to partnerships with major brands including BMW, Clarins US, and H&M.\n\nHer meteoric rise has seen collaborations with industry heavyweights Toddla T, Voltage, Clipz, and Ghosty. Notable achievements include BBC Radio 1's Introducing Track of the Week for \"Was It Enough,\" BBC 1XTRA's Track of the Week for \"See Through,\" and recognition as one of Rebecca Judd's Ascending Artists on Apple Music.", photos: [{ src: 'img/30b84bf4e7c6.jpg', pos: '50% 25%' }, { src: 'img/2a7170693aef.jpg', pos: '50% 28%' }],
     release: { url: 'https://linktr.ee/eljeofficial', verb: 'Listen to', title: 'Elje', by: 'All music & links' } },
-  { name: "Chinkz", handle: "chinkzofficial", bio: "CHINKZ is a UK artist blending melodic rap with honest storytelling, creating music that explores ambition, relationships, loyalty and the emotional cost of chasing success. Rooted in real experiences rather than personas, his records combine reflective lyricism with understated melodies, turning late-night thoughts into songs that stay with listeners long after they end.",
+  { name: "Chinkz", num: 6, handle: "chinkzofficial", bio: "CHINKZ is a UK artist blending melodic rap with honest storytelling, creating music that explores ambition, relationships, loyalty and the emotional cost of chasing success. Rooted in real experiences rather than personas, his records combine reflective lyricism with understated melodies, turning late-night thoughts into songs that stay with listeners long after they end.",
     photos: [{ src: "img/454e91044b63.jpg", pos: "50% 30%" }, { src: "img/9e0a6afbf1ab.jpg", pos: "50% 30%" }],
     release: { url: 'https://instagram.com/chinkzofficial', verb: 'Follow', title: '@chinkzofficial', by: 'Instagram' } },
 ];
@@ -923,7 +924,9 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
 // ---------- member spotlight carousel ----------
 (function () {
   const track = document.getElementById('spotTrack'); if (!track) return;
-  const list = [...SPOTLIGHTS, { open: true }], n = list.length, pad = i => String(i).padStart(2, '0');
+  const now = Date.now(), live = SPOTLIGHTS.filter(a => !a.liveFrom || Date.parse(a.liveFrom) <= now);
+  const top = live.reduce((m, a, i) => Math.max(m, a.num || i + 1), 0);
+  const list = [...live, { open: true, num: top + 1 }], n = list.length, pad = i => String(i).padStart(2, '0');
   const rel = a => {
     const r = a.release;
     if (r && r.url) return `<div class="release"><span class="eyebrow">${esc(r.label || 'Latest release')}</span><a class="rel-btn" href="${esc(r.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(r.verb || 'Listen to')} ${esc(r.title)}</b><small>${esc(r.by || '')}</small></span><em>&rarr;</em></a></div>`;
@@ -931,7 +934,7 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
   };
 
   track.innerHTML = list.map((a, i) => {
-    const ph = a.photos || [], label = 'Artist spotlight · ' + pad(i + 1);
+    const ph = a.photos || [], no = a.num || i + 1, label = 'Artist spotlight · ' + pad(no);
     const frame = (k, letter) => ph[k]
       ? `<div class="frame"><div class="poster">${letter}</div><img src="${esc(ph[k].src)}" alt="${esc(a.name)}" onerror="this.remove()" style="object-position:${esc(ph[k].pos || '50% 20%')}">${k === 0 ? `<span class="cap">${label}</span>` : ''}</div>`
       : `<div class="frame"><div class="poster">${letter}</div>${k === 0 ? `<span class="cap">${label}</span>` : ''}</div>`;
@@ -940,7 +943,7 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
     const bio = a.open ? 'The spotlight is open to any creative with authenticity, vision and a clear brand image. DM us a link to your work and you could be featured next.' : (a.bio || '');
     const cta = a.open ? `<a class="btn" href="${esc(CONFIG.INSTAGRAM_URL)}" target="_blank" rel="noopener">DM us your work</a>` : `<a class="btn" href="https://instagram.com/${esc(a.handle)}" target="_blank" rel="noopener">See ${esc(a.name)} on Instagram</a><a class="btn ghost" href="${esc(CONFIG.INSTAGRAM_URL)}" target="_blank" rel="noopener">Get featured</a>`;
     return `<article class="spot slide${a.open ? ' open' : ''}${!a.open && a.name.length > 4 ? ' long' : ''}" aria-label="Spotlight ${i + 1} of ${n}"><div class="duo">${frame(0, a.open ? 'YOU' : esc(a.name[0].toUpperCase()))}${frame(1, a.open ? '?' : esc((a.name[1] || a.name[0]).toUpperCase()))}</div>
-      <div><span class="eyebrow">Spotlight ${pad(i + 1)}</span><h3>${esc(name)}</h3><span class="handle">${esc(handle)}</span>${bio ? bio.split('\n\n').map(t => `<p>${esc(t)}</p>`).join('') : ''}<div class="cta-row">${cta}</div>${a.open ? '' : rel(a)}</div></article>`;
+      <div><span class="eyebrow">Spotlight ${pad(no)}</span><h3>${esc(name)}</h3><span class="handle">${esc(handle)}</span>${bio ? bio.split('\n\n').map(t => `<p>${esc(t)}</p>`).join('') : ''}<div class="cta-row">${cta}</div>${a.open ? '' : rel(a)}</div></article>`;
   }).join('');
   const prev = document.getElementById('spotPrev'), next = document.getElementById('spotNext'), count = document.getElementById('spotCount');
   const idx = () => Math.round(track.scrollLeft / track.clientWidth);
