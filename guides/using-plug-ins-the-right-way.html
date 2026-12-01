@@ -4,7 +4,7 @@
 <meta name="description" content="Inserts vs sends, the order of your chain and how to avoid the mistakes that wreck a mix.">
 <meta property="og:title" content="Using plug-ins the right way | The Audio Box"><meta property="og:description" content="Inserts vs sends, the order of your chain and how to avoid the mistakes that wreck a mix.">
 <meta property="og:image" content="https://theaudiobox.co.uk/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F04A12'/%3E%3C/svg%3E">
+<link rel="icon" href="/assets/tab-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +52,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 @media print{body *{display:none!important}body::after{content:"TAB guidance sheets can be read online at theaudiobox.co.uk";display:block;font:14pt Inter,sans-serif;color:#111;padding:40px}body{background:#fff}}
 </style></head>
 <body>
-<header class="no-print"><div class="wrap"><a class="logo" href="/"><span class="badge"><small>THE</small>AUDIO<br>BOX</span>The Audio Box</a>
+<header class="no-print"><div class="wrap"><a class="logo" href="/"><img src="/assets/tab-logo.svg" alt="The Audio Box" style="height:34px;width:auto;display:block"></a>
 <nav class="hlinks"><a href="/#guides">All guides</a><a href="/#services">Services</a><a href="/#blog">Blog</a></nav></div></header>
 <main class="wrap">
 <section class="top">
@@ -94,8 +94,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <footer><div class="wrap">© The Audio Box · <a href="/">theaudiobox.co.uk</a></div></footer>
 <script>
 (function(){var K='tab_guides_member',NEWS='https://audios-newsletter.beehiiv.com/subscribe';
-function ok(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
-function unlock(){try{localStorage.setItem(K,'1')}catch(e){}document.getElementById('locked').hidden=false;document.body.classList.add('unlocked')}
+function ok(){try{return localStorage.getItem(K)==='1'||localStorage.getItem('tab_member')==='1'}catch(e){return false}}
+function unlock(){try{localStorage.setItem(K,'1');localStorage.setItem('tab_member','1')}catch(e){}document.getElementById('locked').hidden=false;document.body.classList.add('unlocked')}
 if(ok()||/[?&]member=1/.test(location.search))unlock();
 document.getElementById('gateHave').onclick=unlock;
 document.getElementById('gateForm').onsubmit=function(e){e.preventDefault();var v=document.getElementById('gateEmail').value.trim(),err=document.getElementById('gateErr');
