@@ -215,7 +215,7 @@ def weekly_story(p):
 
 def howmade_cover(p):
     W, H = 1080, 1920
-    img = photo_bg(p['photo'], W, H, tuple(p.get('pos', (0.5, 0.3))), fade_from=0.25) if p.get('photo') else Image.new('RGB', (W, H), BG)
+    img = photo_bg(p['photo'], W, H, tuple(p.get('pos', (0.5, 0.3))), fade_from=0.12) if p.get('photo') else Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(img)
     yb = frame(img, 'dark', 'How it was made', f"EP {int(p['ep']):02d}", footl='Watch the breakdown', footr='@theaudiobox_')
     # keep key text inside the centre 1080x1350 area so the grid crop still reads
