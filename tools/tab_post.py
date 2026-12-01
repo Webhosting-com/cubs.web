@@ -51,7 +51,9 @@ def render(p,out):
     orange_bg=p.get('bg')==O
     hd=BG if orange_bg else INK; acc=BG if orange_bg else O
     M=56
-    spaced(d,(M,52),'THE AUDIO BOX',F(IB,22),hd,sp=5)
+    _sv=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','tab-logo-black.svg' if orange_bg else 'tab-logo.svg')
+    import subprocess,tempfile; _o=tempfile.mktemp(suffix='.png'); subprocess.run(['rsvg-convert','-h','50',_sv,'-o',_o],check=True)
+    _L=Image.open(_o).convert('RGBA'); base.paste(_L,(M,44),_L); d=ImageDraw.Draw(base)
     if p.get('tag'): spaced(d,(W-M,52),p['tag'].upper(),F(IB,22),acc if not orange_bg else BG,sp=5,anchor_right=True)
     # bottom-up layout
     y_footer=H-78

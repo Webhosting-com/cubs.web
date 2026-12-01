@@ -50,24 +50,31 @@ def wrap(d, text, f, maxw):
         out.append(line)
     return out
 
-def logo(img, x, y, s, mode):
-    """The TAB box: orange square with stacked THE / AUDIO / BOX (black square on orange backgrounds)."""
-    bg, ink, acc, *_ = MODES[mode]
-    sq = BG if mode == 'orange' else O
-    tx = O if mode == 'orange' else BG
-    d = ImageDraw.Draw(img)
-    d.rectangle([x, y, x + s, y + s], fill=sq)
-    f = F(ANTON, int(s * 0.27))
-    for i, t in enumerate(('THE', 'AUDIO', 'BOX')):
-        d.text((x + s * 0.13, y + s * 0.07 + i * s * 0.285), t, font=f, fill=tx)
+_LOGO_CACHE = {}
+def logo_img(variant, h):
+    """New TAB logo (letters + cable + jack) rendered from assets/tab-logo-<variant>.svg at height h."""
+    import subprocess, tempfile
+    key = (variant, h)
+    if key not in _LOGO_CACHE:
+        svg = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', f'tab-logo{variant}.svg')
+        out = tempfile.mktemp(suffix='.png')
+        subprocess.run(['rsvg-convert', '-h', str(h), svg, '-o', out], check=True)
+        _LOGO_CACHE[key] = Image.open(out).convert('RGBA')
+    return _LOGO_CACHE[key]
+
+def logo(img, x, y, h, mode):
+    """Paste the TAB logo: light on dark, dark (orange jack) on cream, all-black on orange. Returns width."""
+    variant = {'dark': '', 'cream': '-dark', 'orange': '-black'}[mode]
+    L = logo_img(variant, h)
+    img.paste(L, (x, y), L)
+    return L.width
 
 def frame(img, mode, series, num=None, footl='The Audio Box', footr='@theaudiobox_', H=None):
     """Shared header + footer: logo + wordmark left, series pill right, rule + footer at the bottom."""
     W = img.width; H = H or img.height
     bg, ink, acc, muted, rule = MODES[mode]
     d = ImageDraw.Draw(img)
-    logo(img, M, 52, 64, mode)
-    spaced(d, M + 84, 72, 'THE AUDIO BOX', F(IB, 22), ink, 5)
+    logo(img, M, 50, 58, mode)
     label = series.upper() + (f'  {num}' if num not in (None, '') else '')
     f = F(IB, 21); w = sw(d, label, f, 4); h = 52; x1 = W - M; x0 = x1 - w - 52
     d.rounded_rectangle([x0, 58, x1, 58 + h], radius=h // 2, fill=bg, outline=acc, width=3)
