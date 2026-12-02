@@ -1092,7 +1092,7 @@ document.querySelectorAll('.gal.pan').forEach(function (g) {
  function show(el){[main,pv,rv].forEach(function(x){x.hidden=(x!==el);});}
  function route(){
   var h=location.hash,was=!pv.hidden||!rv.hidden;
-  if(h==='#work'||h==='#about'||h==='#studio'){show(pv);document.title='Our work | The Audio Box';window.scrollTo(0,0);}
+  if((h==='#work'||h==='#about'||h==='#studio')&&window.TAB_WORK_LIVE){show(pv);document.title='Our work | The Audio Box';window.scrollTo(0,0);}
   else if(h==='#privacy'){show(rv);document.title='Privacy | The Audio Box';window.scrollTo(0,0);}
   else{show(main);document.title='The Audio Box';if(was){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);}}
  }
@@ -1106,9 +1106,11 @@ const WORK = [
 ];
 (function(){
   const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const W=WORK.filter(w=>w&&w.title&&w.link);
-  document.querySelectorAll('[data-worklink]').forEach(a=>{ if(!W.length) a.hidden=true; });
-  if(!W.length) return;
+  const W=WORK.filter(w=>w&&w.title&&w.link), WORK_MIN=10, live=W.length>=WORK_MIN||/[?&]preview=work/.test(location.search);
+  window.TAB_WORK_LIVE=live;
+  if(live&&/^#(work|about|studio)$/.test(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
+  document.querySelectorAll('[data-worklink]').forEach(a=>{ if(!live) a.hidden=true; });
+  if(!live) return;
   const ORDER=['Produced','Songwriting','Recorded','Mixed','Mastered','Creative direction','Photo & video','Management'];
   const host=u=>/spotify/.test(u)?'Spotify':/apple/.test(u)?'Apple Music':/youtu/.test(u)?'YouTube':/soundcloud/.test(u)?'SoundCloud':'Listen';
   const cover=(w,cls)=>w.cover?`<img class="${cls}" src="${esc(w.cover)}" alt="${esc(w.title)} cover art" loading="lazy">`:`<div class="${cls} cover-ph"><span>${esc((w.title||'?')[0].toUpperCase())}</span></div>`;
