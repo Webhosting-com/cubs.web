@@ -210,9 +210,11 @@ footer.site .wrap{position:relative}
 @media(max-width:520px){.wrap{padding:0 18px}.opts{grid-template-columns:1fr}.cta-row .btn{width:100%}.hero{padding-top:34px}}
 @media(max-width:340px){.wrap{padding:0 14px}.hero h1{font-size:40px}.logo{font-size:22px}.sh h2{font-size:25.84px}}
 
-.offer{list-style:none;display:flex;flex-wrap:wrap;gap:8px 36px;margin:22px 0 30px;font-family:'Unbounded',system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(12px,2.08vw,22.4px);line-height:1.2}
-.offer li{white-space:nowrap}
-@media(max-width:600px){.offer{gap:6px 20px}}
+.offer{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:560px;margin:26px 0 32px;padding:0;counter-reset:offer}
+.offer li{counter-increment:offer;display:flex;align-items:baseline;gap:14px;padding:15px 0 14px;border-top:1px solid rgba(237,232,223,.18);font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(15px,1.5vw,18px);letter-spacing:-.005em;line-height:1.25;color:var(--ink,#EDE8DF)}
+.offer li::before{content:counter(offer,decimal-leading-zero);font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:.68em;letter-spacing:.04em;color:#F04A12;flex:none}
+.offer li:nth-last-child(-n+2){border-bottom:1px solid rgba(237,232,223,.18)}
+@media(max-width:600px){.offer{gap:0 18px;margin:20px 0 26px}.offer li{font-size:14px;gap:10px;padding:13px 0 12px}}
 
 .post .read{display:inline-block;text-decoration:none}
 .postpage{padding:56px 0 20px}
@@ -688,7 +690,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
 <span class="eyebrow">A music network · In studio &amp; online</span>
 <h1>The Audio<br><span>Box</span></h1>
-<ul class="offer"><li>Studio &amp; Mixing</li><li>Weekly Blog</li><li>Artist Spotlights</li><li>What's Moving In Music</li></ul>
+<ul class="offer"><li>Studio &amp; mixing</li><li>Weekly blog</li><li>Artist spotlights</li><li>What's moving in music</li></ul>
 <div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div>
 </div>
 </div></section>
