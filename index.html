@@ -352,6 +352,12 @@ nav.main a.cur{color:var(--ink)}
 .other-date{margin-top:14px;max-width:260px}.other-date input{color-scheme:dark}
 
 /* spotlight page */
+.glow-sec{position:relative;overflow:hidden;isolation:isolate;background:#0B0A09;border-top:0}
+.glow-sec>.wrap{position:relative;z-index:1}
+.glow-sec .glow{inset:-30% -20%}
+.glow-sec .glow .ring{left:58%;top:-62%}.glow-sec .glow .fill{left:62%;top:-30%}
+@media(max-width:820px){.glow-sec .glow .ring{left:-30%;top:18%}.glow-sec .glow .fill{left:10%;top:40%}.glow-sec::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#0B0A09 0%,rgba(11,10,9,.85) 42%,rgba(11,10,9,0) 68%)}}
+.glow-sec .lead{color:rgba(237,232,223,.86)}
 .spot-teaser{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .spot-teaser h2{font-size:clamp(34px,5vw,64px);line-height:1.02;margin:14px 0 16px}.spot-teaser h2 span{color:var(--accent)}.spot-teaser .lead{margin-bottom:28px;max-width:460px}
 .spot-faces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-decoration:none}
@@ -797,7 +803,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 <!--/GUIDES--></div>
 </div></section>
 
-<section class="s" id="spotlight"><div class="wrap">
+<section class="s glow-sec" id="spotlight"><div class="glow" aria-hidden="true"><i class="cool"></i><i class="fill"></i><i class="ring"></i></div><div class="grain" aria-hidden="true"></div><div class="wrap">
 <div class="spot-teaser"><div><span class="eyebrow">Artist spotlights</span><h2>Artists in <span>our network.</span></h2><p class="lead">Independent artists and producers we rate. Read their stories, hear their music.</p><div class="cta-row"><a class="btn" href="#spotlights">See all spotlights</a><a class="btn ghost" href="#spotlights-feature">Get featured</a></div></div>
 <a class="spot-faces" id="spotFaces" href="#spotlights" aria-label="See all artist spotlights"></a></div>
 </div></section>
