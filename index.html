@@ -50,6 +50,8 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(11,10,9,.88);backdr
 .enter-btn:hover{background:#EDE8DF;color:#0B0A09}.enter-btn:focus-visible{outline:2px solid #F04A12;outline-offset:3px}
 html.member .entry{display:none}
 .entry-line{font:500 clamp(14px,1.9vw,18px)/1.45 Unbounded,system-ui,sans-serif;letter-spacing:.01em;color:#EDE8DF;margin:-18px 0 0;text-align:center;opacity:.92}
+.bh-join{width:min(460px,90vw);min-height:56px;display:flex;justify-content:center}
+.bh-join[hidden],.gate-form[hidden]{display:none!important}
 .gate-form{display:flex;gap:10px;width:min(440px,88vw);padding:6px;border:1px solid rgba(237,232,223,.28);border-radius:999px;background:rgba(12,11,10,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .gate-form input{flex:1;min-width:0;background:transparent;border:0;color:#EDE8DF;font:400 16px Inter,system-ui,sans-serif;padding:0 16px;outline:none}
 .gate-form input::placeholder{color:rgba(237,232,223,.55)}
@@ -649,6 +651,7 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 <div class="entry-in">
 <img class="fu" src="assets/tab-logo.svg" alt="The Audio Box" width="520" height="138">
 <p class="entry-line fu fu2">Studio sessions. Online mixes. <span style="white-space:nowrap">One network.</span></p>
+<div class="bh-join fu fu3" id="bhJoin"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="a4723356-8877-48a7-b27f-519e5a67b589"></script></div>
 <form class="gate-form fu fu3" id="gateForm" novalidate><label class="vh" for="gateEmail">Email</label><input id="gateEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required><button type="submit" class="enter-btn" id="gateBtn">Join &amp; enter</button></form>
 <p class="gate-err" id="gateErr" role="alert"></p>
 <p class="entry-small fu fu3"><span id="gateNote">Members only. Free to join: weekly blog, artist spotlights, studio bookings and everything on the site.</span><br><button type="button" class="gate-swap" id="gateSwap">Already a member? Sign in</button></p>
@@ -657,7 +660,11 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 <script>(function(){var e=document.getElementById('entry');if(document.documentElement.classList.contains('member')){e.remove();return}
 document.body.classList.add('entry-lock');var GATE_API='' /* members' gate worker URL, e.g. https://tab-gate.NAME.workers.dev */,NEWS='https://audios-newsletter.beehiiv.com/subscribe',join=true,
 f=document.getElementById('gateForm'),inp=document.getElementById('gateEmail'),btn=document.getElementById('gateBtn'),note=document.getElementById('gateNote'),sw=document.getElementById('gateSwap'),err=document.getElementById('gateErr');
-sw.addEventListener('click',function(){join=!join;btn.textContent=join?'Join & enter':'Sign in';note.textContent=join?'Members only. Free to join: weekly blog, artist spotlights, studio bookings and everything on the site.':'Sign in with the email you joined with.';sw.textContent=join?'Already a member? Sign in':'New here? Join free';err.textContent='';inp.focus()});
+var bh=document.getElementById('bhJoin'),bhOK=!GATE_API;
+function mode(){var useBh=join&&bhOK;bh.hidden=!useBh;f.hidden=useBh;btn.textContent=join?'Join & enter':'Sign in';note.textContent=join?'Members only. Free to join: weekly blog, artist spotlights, studio bookings and everything on the site.':'Sign in with the email you joined with.';sw.textContent=join?'Already a member? Sign in':'New here? Join free';err.textContent=''}
+mode();
+setTimeout(function(){if(bhOK&&!bh.querySelector('iframe,form,div')){bhOK=false;mode()}},7000);
+sw.addEventListener('click',function(){join=!join;mode();if(!f.hidden)inp.focus()});
 function enter(){try{localStorage.setItem('tab_member','1');localStorage.setItem('tab_guides_member','1')}catch(x){}
 e.classList.add('out');document.body.classList.remove('entry-lock');document.documentElement.classList.add('member');setTimeout(function(){e.remove()},950)}
 f.addEventListener('submit',function(ev){ev.preventDefault();var m=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.textContent='Enter a valid email address.';inp.focus();return}
@@ -668,7 +675,7 @@ btn.disabled=false;btn.textContent=label;
 if(d&&d.member){enter();return}
 if(!join){sw.click();inp.value=m;err.textContent="We couldn't find that email on the list. Join free below.";return}
 err.textContent='Something went wrong joining. Try again in a moment.'}).catch(function(){btn.disabled=false;btn.textContent=label;err.textContent='Something went wrong. Try again in a moment.'})});
-setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
+setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</script>
 <header class="site"><div class="wrap"><div class="bar">
 <a class="logo" href="#top" aria-label="The Audio Box"><img class="logo-img" src="assets/tab-logo.svg" alt="The Audio Box" width="151" height="40"></a>
 <nav class="main"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlight">Spotlight</a><a href="#work" data-worklink>Our work</a><a href="#subscribe">Subscribe</a></nav>
