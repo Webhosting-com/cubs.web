@@ -1,5 +1,7 @@
 """TAB Instagram post renderer (1080x1350, black/orange house style).
 Usage: python3 tools/tab_post.py spec.json out.jpg
+By default renders the v2 house styles (tools/tab_v2.py): a classic spec is mapped automatically,
+or pass "style":"A".."I" with v2 fields. "legacy":true keeps the old look.
 spec keys: photo (path), pos [x,y], bg, tag, kicker, headline ("LINE\nLINE"), hsize, accent_line,
 body, items [[name, price]], cta, footl, footr, marks (quote mark).
 Needs Pillow (pip install pillow)."""
@@ -108,9 +110,53 @@ def render(p,out):
     base.save(out,quality=95)
 
 
+import re as _re
+def _sentence(h):
+    t=' '.join(x.strip() for x in str(h).split('\n') if x.strip())
+    if t.isupper():
+        t=t.lower(); t=t[:1].upper()+t[1:]
+        t=_re.sub(r'\btab\b','TAB',t); t=_re.sub(r'\bi\b','I',t)
+        t=_re.sub(r'\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|london|gloucester|gloucestershire|uk|lccm|r&b|dj|ep|bpm)\b',lambda m:m.group(1).upper() if m.group(1) in ('uk','lccm','dj','ep','bpm') else ('R&B' if m.group(1)=='r&b' else m.group(1).capitalize()),t)
+    t=t.rstrip('.').rstrip()
+    w=t.split(' '); w[-1]='*'+w[-1]+'.*'
+    return ' '.join(w)
+def _name(h):
+    t=' '.join(x.strip() for x in str(h).split('\n') if x.strip()).rstrip('.')
+    return t.title() if t.isupper() and len(t)>3 else t
+
+def to_v2(p):
+    """Map a classic spec (as the bots write them) onto the v2 house styles (tools/tab_v2.py)."""
+    k=(p.get('kicker') or '').strip(); tag=(p.get('tag') or '').strip()
+    base={'footl':p.get('footl') or 'The Audio Box','footr':p.get('footr') or p.get('cta') or '@theaudiobox_'}
+    if p.get('photo'):
+        num=tag if tag else ''
+        return {**base,'style':'B','photo':p['photo'],'pos':list(p.get('pos',(0.5,0.25))),'name':_name(p['headline']),
+                'body':p.get('body',''),'pill':(('Spotlight '+num) if num.isdigit() else (tag or k or 'Artist spotlight')),
+                'footl':p.get('footl') or 'Artist spotlight'}
+    if tuple(p.get('bg',()) or ())==O:
+        return {**base,'style':'E','headline':_sentence(p['headline']),'body':p.get('body',''),'pill':k or tag or 'The Audio Box',
+                'footr':p.get('cta') or p.get('footr') or 'Link in bio','hsize':130}
+    if _re.fullmatch(r'\d{1,2}',k):
+        return {**base,'style':'D','big':k,'bigsize':300,'headline':_sentence(p['headline']),'body':p.get('body',''),
+                'pill':tag or 'Swipe','footr':p.get('cta') or 'Swipe','hsize':88}
+    if tag.lower().startswith('tip'):
+        n=_re.sub(r'\D','',tag)
+        return {**base,'style':'D','big':n or None,'bigsize':300,'headline':_sentence(p['headline']),'body':p.get('body',''),
+                'pill':tag,'footl':'Save for your next session','footr':'@theaudiobox_','hsize':88}
+    if p.get('marks'):
+        return {**base,'style':'I','headline':_sentence(p['headline']),'pill':k or tag or 'Monday push'}
+    return {**base,'style':'A','headline':_sentence(p['headline']),'body':p.get('body',''),'pill':k or tag or 'The Audio Box',
+            'footl':tag or base['footl'],'footr':p.get('cta') or base['footr']}
+
 if __name__ == '__main__':
     import sys, json
     spec = json.load(open(sys.argv[1]))
     if 'pos' in spec: spec['pos'] = tuple(spec['pos'])
     if 'bg' in spec and isinstance(spec['bg'], list): spec['bg'] = tuple(spec['bg'])
-    render(spec, sys.argv[2])
+    if spec.get('style') or not (spec.get('legacy') or spec.get('items')):
+        sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+        import tab_v2
+        v2 = spec if spec.get('style') else to_v2(spec)
+        tab_v2.render(v2, sys.argv[2])
+    else:
+        render(spec, sys.argv[2])
