@@ -594,6 +594,19 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 .enq .step button{font:inherit;font-size:22px;width:48px;height:46px;background:#0a0908;color:var(--ink);border:0;cursor:pointer}.enq .step button:hover{color:var(--accent)}
 .enq .step output{min-width:44px;text-align:center;font-size:18px;font-weight:600}
 @media(max-width:700px){.enq{padding:20px}.enq-grid{grid-template-columns:1fr}}
+
+/* compact blog slider */
+.blog-grid{grid-template-columns:240px minmax(0,1fr)!important}
+.blog-photo img{min-height:0!important;height:100%!important;max-height:340px}
+.blog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.posts.blog-track{display:flex!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.posts.blog-track::-webkit-scrollbar{display:none}
+.blog-track .post{flex:0 0 100%;scroll-snap-align:start;padding:26px 28px!important}
+.blog-track .post .big{font-size:36px!important}
+.blog-track .post h3{font-size:clamp(18px,2.2vw,26px)!important;line-height:1.25!important;margin:6px 0 8px}
+.blog-head h2{font-size:clamp(28px,4vw,46px)!important}
+.blog-track .post p.ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:860px){.blog-grid{grid-template-columns:1fr!important}.blog-photo{display:none!important}}
 </style><script>try{if(localStorage.getItem('tab_member')||localStorage.getItem('tab_guides_member')||/[?&]member=1/.test(location.search)){document.documentElement.classList.add('member');localStorage.setItem('tab_member','1')}}catch(e){}</script><noscript><style>.entry{display:none}</style></noscript>
 </head>
 <body>
@@ -637,7 +650,7 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 
 <section class="s" id="blog"><div class="wrap">
 <div class="blog-grid"><figure class="blog-photo"><img src="blog-cubs-desk.jpg" alt="TAB at the mixing desk, black and white" loading="lazy" width="1000" height="1500"><figcaption>TAB in the studio</figcaption></figure><div class="blog-main">
-<div class="sh"><h2>The blog</h2></div>
+<div class="sh blog-head"><h2>The blog</h2><div class="spot-nav" id="blogNav" hidden><span class="spot-count" id="blogCount" aria-live="polite">01 / 01</span><button type="button" class="arrow ghost" id="blogPrev" aria-label="Previous post" disabled>&larr;</button><button type="button" class="arrow" id="blogNext" aria-label="Next post">&rarr;</button></div></div>
 <div class="posts" id="postList"></div>
 <div class="cta-row blog-more"><a class="btn ghost" data-news-home href="#" target="_blank" rel="noopener">All posts</a><a class="btn" href="#subscribe">Get it every Friday</a></div>
 </div></div>
@@ -974,6 +987,17 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
     return;
   }
   el.innerHTML = POSTS.slice(0, 6).map((p, i) => `<article class="post"><div class="big">${String(POSTS.length - i).padStart(2, '0')}</div><div><span class="meta">${esc(fmt(p.date))}${p.tag ? ' · ' + esc(p.tag) : ''}</span><h3>${esc(p.title)}</h3>${p.excerpt ? `<p class="ex">${esc(p.excerpt)}</p>` : ''}<a class="read" href="${esc(p.url || CONFIG.NEWSLETTER_URL)}" target="_blank" rel="noopener">Read the post</a></div></article>`).join('');
+  el.classList.add('blog-track');
+  const nav = document.getElementById('blogNav'), cnt = document.getElementById('blogCount'), pv = document.getElementById('blogPrev'), nx = document.getElementById('blogNext');
+  const cards = el.children, N = cards.length, pad2 = k => String(k).padStart(2, '0');
+  if (N > 1 && nav) {
+    nav.hidden = false;
+    const at = () => Math.round(el.scrollLeft / Math.max(1, cards[0].offsetWidth + 16));
+    const upd = () => { const k = at(); cnt.textContent = pad2(k + 1) + ' / ' + pad2(N); pv.disabled = k <= 0; nx.disabled = k >= N - 1; };
+    const go = k => el.scrollTo({ left: Math.max(0, Math.min(N - 1, k)) * (cards[0].offsetWidth + 16) });
+    pv.addEventListener('click', () => go(at() - 1)); nx.addEventListener('click', () => go(at() + 1));
+    el.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
+  }
 })();
 
 // ---------- member spotlight carousel ----------
