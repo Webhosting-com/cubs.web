@@ -214,7 +214,6 @@ footer.site .wrap{position:relative}
 .hero-links a{color:var(--accent);text-decoration:none;padding:2px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
 .hero-links a:hover,.hero-links a:focus-visible{background-size:100% 1.5px}
 .hero-links a+a::before{content:'|';color:rgba(237,232,223,.35);font-weight:400;margin:0 14px;display:inline-block}
-.hero-links a.soon{color:var(--muted)}
 @media(max-width:600px){.hero-links{font-size:14.5px;margin:20px 0 28px}.hero-links a+a::before{margin:0 9px}}
 
 .post .read{display:inline-block;text-decoration:none}
@@ -736,7 +735,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
 <span class="eyebrow">A music network · In studio &amp; online</span>
 <h1>The Audio<br><span>Box</span></h1>
-<nav class="hero-links" aria-label="Explore"><a href="#blog">Weekly Blog</a><a href="#services">Studio &amp; Mixing</a><a href="#spotlights">Artist Spotlights</a><a href="#work" data-worksoon>Our Work</a></nav>
+<nav class="hero-links" aria-label="Explore"><a href="#blog">Weekly Blog</a><a href="#services">Studio &amp; Mixing</a><a href="#spotlights">Artist Spotlights</a><a href="#work" data-worklink hidden>Our Work</a></nav>
 <div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div>
 </div>
 </div></section>
@@ -1178,8 +1177,7 @@ const WORK = [
   const W=WORK.filter(w=>w&&w.title&&w.link), WORK_MIN=10, live=W.length>=WORK_MIN||/[?&]preview=work/.test(location.search);
   window.TAB_WORK_LIVE=live;
   if(live&&/^#(work|about|studio)$/.test(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
-  document.querySelectorAll('[data-worklink]').forEach(a=>{ if(!live) a.hidden=true; });
-  document.querySelectorAll('[data-worksoon]').forEach(a=>{ if(!live) a.addEventListener('click',e=>{ e.preventDefault(); if(a._t) return; const t=a.textContent; a.textContent='Our Work · coming soon'; a.classList.add('soon'); a._t=setTimeout(()=>{a.textContent=t;a.classList.remove('soon');a._t=0},2200); }); });
+  document.querySelectorAll('[data-worklink]').forEach(a=>{ a.hidden=!live; });
   if(!live) return;
   const ORDER=['Produced','Songwriting','Recorded','Mixed','Mastered','Creative direction','Photo & video','Management'];
   const host=u=>/spotify/.test(u)?'Spotify':/apple/.test(u)?'Apple Music':/youtu/.test(u)?'YouTube':/soundcloud/.test(u)?'SoundCloud':'Listen';
