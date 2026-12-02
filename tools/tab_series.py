@@ -19,7 +19,12 @@ CREAM = (237, 232, 223); LINE_D = (58, 54, 50); LINE_C = (200, 193, 182)
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 ANTON = os.path.join(FD, 'Anton.ttf'); IB = os.path.join(FD, 'Inter-Bold.otf')
 IS = os.path.join(FD, 'Inter-SemiBold.otf'); IR = os.path.join(FD, 'Inter-Regular.otf')
-F = lambda p, s: ImageFont.truetype(p, s)
+UNB = os.path.join(FD, 'Unbounded.ttf'); DISPLAY_SCALE = 0.6
+def F(p, s):
+    """Load a font. The display face (formerly Anton) is now Unbounded Bold, scaled to fit the old sizes."""
+    if p == ANTON:
+        f = ImageFont.truetype(UNB, max(8, round(s * DISPLAY_SCALE))); f.set_variation_by_axes([700]); return f
+    return ImageFont.truetype(p, s)
 M = 64
 
 MODES = {  # bg, ink, accent, muted, rule
@@ -102,7 +107,9 @@ def photo_bg(path, W, H, pos=(0.5, 0.3), fade_from=0.3):
     return Image.composite(dark, im, top.resize((W, H)))
 
 def headline(d, x, y_bottom, text, size, ink, acc, accent_last=True, dot=True):
-    f = F(ANTON, size); lh = int(size * 1.02); lines = text.split('\n')
+    lines = text.split('\n'); maxw = 1080 - 2 * M
+    while size > 60 and max(d.textlength(l + '.', font=F(ANTON, size)) for l in lines) > maxw: size -= 6
+    f = F(ANTON, size); lh = int(size * 0.74)
     y = y_bottom - len(lines) * lh
     for i, l in enumerate(lines):
         col = acc if (accent_last and i == len(lines) - 1 and len(lines) > 1) else ink
@@ -161,7 +168,7 @@ def lesson_step(p):
     d.text((M - 6, 170), f"{p['step']:02d}" if isinstance(p['step'], int) else str(p['step']), font=F(ANTON, 330), fill=O)
     y = 600
     for i, l in enumerate(p['title'].upper().split('\n')):
-        d.text((M, y + i * 112), l, font=F(ANTON, 110), fill=BG)
+        d.text((M, y + i * 84), l, font=F(ANTON, 110), fill=BG)
     y += len(p['title'].split('\n')) * 112 + 40
     body(d, M, y, p['body'], 38, (40, 37, 34), W - 2 * M - 30)
     dots(d, W, yb - 50, p['of'] + 2, p['step'], 'cream')
@@ -173,8 +180,8 @@ def lesson_end(p):
     d.text((M - 10, 150), '“', font=F(ANTON, 300), fill=BG)
     f = F(ANTON, 118); ls = wrap(d, p['line'].upper(), f, W - 2 * M)
     y = 470
-    for i, l in enumerate(ls): d.text((M, y + i * 124), l, font=f, fill=BG)
-    y += len(ls) * 124 + 50
+    for i, l in enumerate(ls): d.text((M, y + i * 90), l, font=f, fill=BG)
+    y += len(ls) * 90 + 50
     pill(d, M, yb - 150, 'Save this · Send it on', BG, O)
     if p.get('of'): dots(d, W, yb - 50, p['of'], p['of'] - 1, 'orange')
     return img
@@ -193,10 +200,10 @@ def ask(p):
     yb = frame(img, 'cream', 'Ask TAB', p.get('num', ''), footl="Answered in Friday's TAB Weekly", footr="DM us 'ASK'")
     x0, y0, x1 = M, 330, W - M
     f = F(ANTON, 92); ls = wrap(d, p['question'].upper(), f, x1 - x0 - 100)
-    y1 = y0 + 80 + len(ls) * 100 + 60
+    y1 = y0 + 80 + len(ls) * 74 + 50
     d.rounded_rectangle([x0, y0, x1, y1], radius=44, fill=BG)
     d.polygon([(x0 + 90, y1), (x0 + 170, y1), (x0 + 90, y1 + 70)], fill=BG)
-    for i, l in enumerate(ls): d.text((x0 + 50, y0 + 60 + i * 100), l, font=f, fill=CREAM)
+    for i, l in enumerate(ls): d.text((x0 + 50, y0 + 64 + i * 74), l, font=f, fill=CREAM)
     if p.get('name'): spaced(d, x0 + 200, y1 + 24, p['name'].upper(), F(IB, 22), (90, 84, 76), 4)
     spaced(d, M, yb - 170, 'GOT A QUESTION ABOUT RECORDING, MIXING OR RELEASING?', F(IB, 22), O, 3)
     pill(d, M, yb - 120, "DM us 'ASK'", BG, CREAM, 24)
@@ -207,8 +214,8 @@ def weekly_story(p):
     yb = frame(img, 'dark', 'TAB Weekly', f"#{int(p['issue']):02d}", footl='Every Friday · 10:30am', footr='Free')
     spaced(d, M, 300, 'OUT NOW', F(IB, 28), O, 8)
     d.text((M - 8, 340), 'TAB', font=F(ANTON, 260), fill=INK)
-    d.text((M - 8, 600), 'WEEKLY', font=F(ANTON, 260), fill=INK)
-    d.text((M - 8, 860), f"#{int(p['issue']):02d}", font=F(ANTON, 260), fill=O)
+    d.text((M - 8, 545), 'WEEKLY', font=F(ANTON, 260), fill=INK)
+    d.text((M - 8, 750), f"#{int(p['issue']):02d}", font=F(ANTON, 260), fill=O)
     y = 1180
     f = F(IB, 40)
     for l in wrap(d, p['title'], f, W - 2 * M): d.text((M, y), l, font=f, fill=INK); y += 54
@@ -230,7 +237,7 @@ def howmade_cover(p):
     spaced(d, M, top + 700, 'THE STUDIO PROCESS BEHIND', F(IB, 26), O, 6)
     y = top + 750
     for l in p['song'].upper().split('\n'):
-        d.text((M, y), l, font=F(ANTON, 150), fill=INK); y += 158
+        d.text((M, y), l, font=F(ANTON, 150), fill=INK); y += 114
     y += 26
     d.text((M, y), p['artist'], font=F(IS, 40), fill=INK)
     y += 80

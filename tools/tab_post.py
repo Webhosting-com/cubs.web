@@ -11,7 +11,11 @@ import os as _os
 _FD=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'fonts')
 ANTON=_os.path.join(_FD,'Anton.ttf')
 IB=_os.path.join(_FD,'Inter-Bold.otf'); IS=_os.path.join(_FD,'Inter-SemiBold.otf'); IR=_os.path.join(_FD,'Inter-Regular.otf')
-F=lambda p,s: ImageFont.truetype(p,s)
+UNB=_os.path.join(_FD,'Unbounded.ttf'); DISPLAY_SCALE=0.6
+def F(p,s):
+    if p==ANTON:
+        f=ImageFont.truetype(UNB,max(8,round(s*DISPLAY_SCALE))); f.set_variation_by_axes([700]); return f
+    return ImageFont.truetype(p,s)
 def spaced(d,xy,text,font,fill,sp=4,anchor_right=False):
     x,y=xy
     w=sum(d.textlength(c,font=font)+sp for c in text)-sp
@@ -83,7 +87,10 @@ def render(p,out):
         for i,l in enumerate(lines): d.text((M,y+i*44),l,font=f,fill=INK if not orange_bg else BG)
         y-=58
     # headline
-    hs=p.get('hsize',150); fh=F(ANTON,hs); lh=int(hs*1.0)
+    hs=p.get('hsize',150)
+    _hl=p['headline'].split('\n'); _d0=ImageDraw.Draw(Image.new('RGB',(1,1)))
+    while hs>60 and max(_d0.textlength(l+'.',font=F(ANTON,hs)) for l in _hl)>W-2*M: hs-=6
+    fh=F(ANTON,hs); lh=int(hs*0.74)
     hl=p['headline'].split('\n')
     y-=len(hl)*lh
     for i,line in enumerate(hl):

@@ -44,27 +44,27 @@ PAGE = '''<!DOCTYPE html>
 <meta property="og:image" content="https://theaudiobox.co.uk/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/tab-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{--bg:#0B0A09;--panel:#12110F;--ink:#EDE8DF;--muted:#A19B90;--line:#25221F;--accent:#F04A12}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
 a{{color:inherit}}.wrap{{max-width:820px;margin:0 auto;padding:0 22px}}
 header{{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,10,9,.92);backdrop-filter:blur(10px);z-index:5}}
 header .wrap{{max-width:1140px;display:flex;align-items:center;justify-content:space-between;height:64px}}
-.logo{{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:17px}}
+.logo{{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Unbounded,system-ui,sans-serif;letter-spacing:.04em;font-size:15px}}
 .badge{{width:38px;height:38px;background:var(--accent);color:#0B0A09;font-family:Anton,sans-serif;font-size:11px;line-height:.9;display:flex;flex-direction:column;justify-content:center;padding:0 4px;letter-spacing:0}}
 .badge small{{font-size:.75em}}
 .hlinks{{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}}.hlinks a{{text-decoration:none;color:var(--muted)}}.hlinks a:hover{{color:var(--ink)}}
 .top{{padding:64px 0 28px}}
 .eyebrow{{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}}
-h1{{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,8vw,84px);line-height:.95;margin:14px 0 16px}}
+h1{{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(30px,5.4vw,56px);line-height:1.08;margin:14px 0 16px}}
 .lead{{color:#cfc9be;font-size:19px;margin:0 0 22px}}
 .meta{{display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
 .pill{{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}}
 .btn{{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0B0A09;border:0;border-radius:999px;padding:13px 24px;font:700 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}}
 .btn.ghost{{background:none;color:var(--ink);border:1px solid #3a3631}}
 article{{padding:10px 0 40px;border-top:1px solid var(--line)}}
-article h2{{font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:28px;margin:40px 0 12px;color:var(--ink)}}
+article h2{{font-family:Unbounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:23px;line-height:1.2;margin:40px 0 12px;color:var(--ink)}}
 article h2::before{{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:12px;vertical-align:middle}}
 article p,article li{{color:#d6d0c5}}
 article ul,article ol{{padding-left:22px}}article li{{margin:6px 0}}article li::marker{{color:var(--accent);font-weight:700}}
@@ -72,15 +72,15 @@ article ul,article ol{{padding-left:22px}}article li{{margin:6px 0}}article li::
 .tip b{{display:block;color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}}
 .tip.warn{{border-color:#ffb020;background:rgba(255,176,32,.08)}}.tip.warn b{{color:#ffb020}}
 .cta{{border:1px solid var(--accent);border-radius:16px;padding:28px;margin:10px 0 50px;background:linear-gradient(135deg,rgba(240,74,18,.12),var(--panel) 60%)}}
-.cta h3{{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:0 0 8px;line-height:1}}.cta p{{color:var(--muted);margin:0 0 18px}}
+.cta h3{{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:24px;margin:0 0 8px;line-height:1.15}}.cta p{{color:var(--muted);margin:0 0 18px}}
 .cta .row{{display:flex;gap:10px;flex-wrap:wrap}}
-.more h3{{font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0 0 14px}}
+.more h3{{font-family:Unbounded,system-ui,sans-serif;font-weight:600;font-size:19px;margin:0 0 14px}}
 .more ul{{list-style:none;padding:0;margin:0 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:10px}}
 .more a{{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;font-weight:600;background:var(--panel)}}.more a:hover{{border-color:var(--accent)}}
 .more small{{display:block;color:var(--accent);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}}
 .gate{{position:relative;border:1px solid var(--accent);border-radius:16px;padding:28px;margin:6px 0 30px;background:linear-gradient(135deg,rgba(240,74,18,.14),var(--panel) 60%)}}
 .gate::before{{content:"";position:absolute;left:0;right:0;top:-110px;height:104px;background:linear-gradient(rgba(11,10,9,0),var(--bg));pointer-events:none}}
-.gate h3{{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:8px 0 8px;line-height:1}}.gate p{{color:var(--muted);margin:0 0 16px}}
+.gate h3{{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:24px;margin:8px 0 8px;line-height:1.15}}.gate p{{color:var(--muted);margin:0 0 16px}}
 .gate form{{display:flex;gap:10px;flex-wrap:wrap}}.gate input{{flex:1 1 240px;background:#0B0A09;border:1px solid #3a3631;border-radius:999px;color:var(--ink);font:16px Inter,sans-serif;padding:12px 18px}}.gate input:focus{{outline:2px solid var(--accent);border-color:transparent}}
 .gate .gate-err{{color:#ffb020;margin:10px 0 0}}.gate .gate-fine{{font-size:13px;margin:14px 0 0}}
 .linkbtn{{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;padding:0}}
