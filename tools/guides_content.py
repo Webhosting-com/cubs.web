@@ -330,7 +330,7 @@ Finishing the song is half the job. Plan the release so it gets heard.
 dict(slug='mix-feedback-and-revisions', title='Giving mix feedback', cat='Mixing', mins=3,
 summary='How to give notes that get you the changes you want, using your included round wisely.',
 body='''
-Every mix includes one round of changes, and extra rounds are £25 each. Clear notes mean you get it right in one.
+Every mix includes one round of changes, and extra rounds are quoted up front. Clear notes mean you get it right in one.
 
 ## Before you send notes
 - Listen on at least three systems: headphones, phone speaker and a car or speaker.

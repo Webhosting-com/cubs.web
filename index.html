@@ -533,7 +533,7 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 @media(max-width:600px){.guide-grid{grid-template-columns:1fr}}
 /* services */
 .svc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.svc-card{grid-column:span 2}.svc-card:nth-child(6),.svc-card:nth-child(7){grid-column:span 3}
+.svc-card{grid-column:span 2}.svc-card:nth-child(n+6){grid-column:span 2}
 .svc-dev{position:relative;grid-column:1/-1;border:2px solid var(--accent)!important;box-shadow:0 0 0 6px rgba(240,74,18,.08),0 30px 80px rgba(240,74,18,.12);background:linear-gradient(135deg,rgba(240,74,18,.14),var(--panel) 60%)}
 .svc-dev>p{flex:none;max-width:720px}
 .svc-pop{position:absolute;top:-14px;left:24px;background:var(--accent);color:#0B0A09;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(240,74,18,.35)}
@@ -566,8 +566,8 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 .sb-extras .chip input:checked~.box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #0B0A09;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .sb-extras .chip:has(input:checked){border-color:var(--accent);background:rgba(240,74,18,.12)}
 .sb-extras .chip input:focus-visible~.box{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-card,.svc-card:nth-child(6),.svc-card:nth-child(7){grid-column:auto}.svc-dev{grid-column:1/-1}.svc-book{grid-column:1/-1}}
-@media(max-width:600px){.svc-grid{grid-template-columns:1fr}.svc-card,.svc-card:nth-child(6),.svc-card:nth-child(7){grid-column:auto}.svc-dev{grid-column:1/-1}.sb-row{grid-template-columns:1fr}.svc-card{padding:20px}}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-card,.svc-card:nth-child(n+6){grid-column:auto}.svc-dev{grid-column:1/-1}.svc-book{grid-column:1/-1}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}.svc-card,.svc-card:nth-child(n+6){grid-column:auto}.svc-dev{grid-column:1/-1}.sb-row{grid-template-columns:1fr}.svc-card{padding:20px}}
 .prices{border-top:1px solid var(--line)}
 .pr{display:flex;gap:20px;justify-content:space-between;align-items:baseline;padding:20px 2px;border-bottom:1px solid var(--line)}
 .pr h3{font-family:'Unbounded',system-ui,sans-serif;font-weight:600;color:var(--ink);font-size:20.16px;letter-spacing:-.01em;margin:0 0 4px}
@@ -695,7 +695,7 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 </div></div></section>
 
 <section class="s" id="services"><div class="wrap">
-<div class="sh"><h2>Services</h2><p>Book straight on WhatsApp. We reply with prices and times. Recording every month? <a href="#artistDev" class="svc-jump">Artist development</a> is our best-value package, with limited availability.</p></div>
+<div class="sh"><h2>Services</h2><p>Every service runs through the TAB network, so any enquiry is welcome. Tell us what you need on WhatsApp and we'll come back with a quote. Recording every month? <a href="#artistDev" class="svc-jump">Artist development</a> is our best-value package, with limited availability.</p></div>
 <div class="svc-grid">
 <article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
 <div class="svc-top"><div><span class="svc-tag">Monthly package · <span style="white-space:nowrap">3-month minimum</span></span><h3>Artist development</h3></div><b>£300<small>/month</small></b></div>
@@ -704,8 +704,8 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 <a class="btn svc-wa svc-big" href="#" data-wa="dev" target="_blank" rel="noopener">Apply for a place</a>
 </article>
 <article class="svc-card svc-book" id="studioBook">
-<div class="svc-top"><h3>Studio session</h3><b><small>from </small>£25<small>/hour</small></b></div>
-<p>Book a session with an experienced TAB engineer in a professionally treated studio in Gloucestershire, with London sessions on request. We set up and soundcheck before you arrive, so the session is spent creating. You leave with clean, well-recorded files that are ready to mix. Sessions start from £25 an hour, and the final price depends on the day, time, studio and engineer. Fill this in and we'll confirm your price and times.</p>
+<div class="svc-top"><h3>Studio session</h3><b><small>from </small>£30<small>/hour</small></b></div>
+<p>Book a session with an experienced TAB engineer in a professionally treated studio in Gloucestershire, with London sessions on request. We set up and soundcheck before you arrive, so the session is spent creating. You leave with clean, well-recorded files that are ready to mix. Sessions start from £30 an hour with one of our engineers, and the final price depends on the day, time, studio and engineer. Fill this in and we'll confirm your price and times.</p>
 <form class="enq sb-form" id="studioForm" novalidate>
 <div class="sb-row">
 <div class="field"><label for="sbName">Your name <span class="req">*</span></label><input id="sbName" autocomplete="name" placeholder="Artist or full name"><p class="err">Add your name.</p></div>
@@ -724,12 +724,12 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 </article>
 
 
-<article class="svc-card"><div class="svc-top"><h3>Mixing</h3><b>£100<small>/track</small></b></div><p>Your song mixed so every part sits where it should, from the vocal on top to the low end. We work to your references and your vision, and one round of changes is included to get it feeling right. You get a full-quality mix you can play anywhere.</p><p class="svc-note">1 round of changes included · extra rounds £25</p><a class="btn ghost svc-wa" href="#" data-wa="mix" target="_blank" rel="noopener">Book now</a></article><article class="svc-card"><div class="svc-top"><h3>Mix &amp; master</h3><b>£125<small>/track</small></b></div><p>Our full finishing service, taking your stems to a release-ready track. We mix it to sound balanced and powerful, then master it to sit loud and clear next to the music you love on every streaming platform.</p><p class="svc-note">1 round of changes included · extra rounds £25</p><a class="btn ghost svc-wa" href="#" data-wa="mixmaster" target="_blank" rel="noopener">Book now</a></article><article class="svc-card"><div class="svc-top"><h3>Mastering</h3><b>£50<small>/track</small></b></div><p>The final polish before release. We bring your finished mix to the right volume, tighten the tone and make sure it translates on phones, car speakers, club systems and headphones. You get a master that's ready to upload.</p><p class="svc-note">1 round of changes included · extra rounds £25</p><a class="btn ghost svc-wa" href="#" data-wa="master" target="_blank" rel="noopener">Book now</a></article><article class="svc-card"><div class="svc-top"><h3>Production</h3></div><p>Beats and full productions built around your sound, not a template. Bring an idea, a voice note or a reference and we'll build it with you in the room or remotely. You keep the creative control, and we'll agree clear terms before we start.</p><a class="btn ghost svc-wa" href="#" data-wa="prod" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Photo &amp; video</h3></div><p>Shoots, visuals and behind-the-scenes content from photographers and videographers in the TAB network. Whether it's cover art, press shots or a music video, we match you with the right creative and help plan the shoot so it fits your music.</p><a class="btn ghost svc-wa" href="#" data-wa="photo" target="_blank" rel="noopener">Get a quote</a></article>
+<article class="svc-card"><div class="svc-top"><h3>Mixing</h3></div><p>Your song mixed so every part sits where it should, from the vocal on top to the low end. We work to your references and your vision, and one round of changes is included to get it feeling right. You get a full-quality mix you can play anywhere.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mix" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Mix &amp; master</h3></div><p>Our full finishing service, taking your stems to a release-ready track. We mix it to sound balanced and powerful, then master it to sit loud and clear next to the music you love on every streaming platform.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mixmaster" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Mastering</h3></div><p>The final polish before release. We bring your finished mix to the right volume, tighten the tone and make sure it translates on phones, car speakers, club systems and headphones. You get a master that's ready to upload.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="master" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Production</h3></div><p>Beats and full productions built around your sound, not a template. Bring an idea, a voice note or a reference and we'll build it with you in the room or remotely. You keep the creative control, and we'll agree clear terms before we start.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="prod" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Photo &amp; video</h3></div><p>Shoots, visuals and behind-the-scenes content from photographers and videographers in the TAB network. Whether it's cover art, press shots or a music video, we match you with the right creative and help plan the shoot so it fits your music.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="photo" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Social media</h3></div><p>Social media management from creatives in the TAB network: planning your content, posting around your releases and building an audience that sticks. Something else in mind? If it's creative and music-related, ask us.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="social" target="_blank" rel="noopener">Get a quote</a></article>
 </div>
 <div class="terms" id="terms"><h3>Booking terms</h3><ul>
 <li><b>Deposit:</b> a 50% deposit, paid by the payment link we send you, confirms your booking. The rest is due on the day or before files are delivered.</li>
 <li><b>Moving or cancelling:</b> give us at least 48 hours' notice and we'll move your booking or refund the deposit. With less notice, the deposit is kept.</li>
-<li><b>Changes to mixes and masters:</b> one round of changes is included. A round is one set of notes sent together. Extra rounds are £25 each. New parts, re-recorded vocals or a different beat count as a new mix.</li>
+<li><b>Changes to mixes and masters:</b> one round of changes is included. A round is one set of notes sent together. Extra rounds are quoted up front. New parts, re-recorded vocals or a different beat count as a new mix.</li>
 <li><b>Artist development:</b> £300 a month on a 3-month minimum, paid monthly in advance. Unused studio time doesn't roll over to the next month. Availability is limited. When it's full, you can join the waiting list and we'll message you when a place opens.</li>
 </ul></div>
 </div></section>
@@ -894,11 +894,12 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
   const hi = "Hi, I found The Audio Box website. ";
   const MSG = {
     dev: "I'd like to apply for a place on the artist development package (£300 per month, 3-month minimum). A bit about me and my music: \nLink to my music: ",
-    mix: "I'd like to book mixing (£100 per track). Number of tracks: \nLink to my music: ",
-    mixmaster: "I'd like to book mix & master (£125 per track). Number of tracks: \nLink to my music: ",
-    master: "I'd like to book mastering (£50 per track). Number of tracks: \nLink to my music: ",
+    mix: "I'd like a quote for mixing. Number of tracks: \nLink to my music: ",
+    mixmaster: "I'd like a quote for mix & master. Number of tracks: \nLink to my music: ",
+    master: "I'd like a quote for mastering. Number of tracks: \nLink to my music: ",
     prod: "I'd like a quote for production. What I'm working on: ",
-    photo: "I'd like a quote for a photographer / videographer. What it's for: \nDate: \nWhere: "
+    photo: "I'd like a quote for a photographer / videographer. What it's for: \nDate: \nWhere: ",
+    social: "I'd like a quote for social media management. My socials: \nWhat I need help with: "
   };
   document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(hi + (MSG[a.dataset.wa] || '') + tabRef(a.dataset.wa)));
   const f = document.getElementById('studioForm'); if (!f) return;
