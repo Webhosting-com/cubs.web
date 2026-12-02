@@ -607,6 +607,13 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 .blog-head h2{font-size:clamp(28px,4vw,46px)!important}
 .blog-track .post p.ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:860px){.blog-grid{grid-template-columns:1fr!important}.blog-photo{display:none!important}}
+
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px;padding:0;counter-reset:none}
+.how li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+.how b{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--accent);line-height:1.1}
+.how strong{display:block;font-family:'Unbounded',system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:4px}
+.how span{color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
 </style><script>try{if(localStorage.getItem('tab_member')||localStorage.getItem('tab_guides_member')||/[?&]member=1/.test(location.search)){document.documentElement.classList.add('member');localStorage.setItem('tab_member','1')}}catch(e){}</script><noscript><style>.entry{display:none}</style></noscript>
 </head>
 <body>
@@ -646,10 +653,11 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 </div>
 </div></section>
 
-<div class="marquee" aria-hidden="true"><div><span>Weekly blog</span><span>How hits were made</span><span>Studio lessons</span><span>Artist spotlights</span><span>Producers</span><span>Engineers</span><span>Weekly blog</span><span>How hits were made</span><span>Studio lessons</span><span>Artist spotlights</span><span>Producers</span><span>Engineers</span></div></div>
+<div class="marquee" aria-hidden="true"><div><span>Studio sessions</span><span>Mixing &amp; mastering</span><span>Weekly blog</span><span>Production</span><span>Photo &amp; video</span><span>Artist spotlights</span><span>Social media</span><span>Studio lessons</span><span>Artist development</span><span>Studio sessions</span><span>Mixing &amp; mastering</span><span>Weekly blog</span><span>Production</span><span>Photo &amp; video</span><span>Artist spotlights</span><span>Social media</span><span>Studio lessons</span><span>Artist development</span></div></div>
 
 <section class="s" id="services"><div class="wrap">
 <div class="sh"><h2>Services</h2><p>Every service runs through the TAB network, so any enquiry is welcome. Tell us what you need on WhatsApp and we'll come back with a quote. Recording every month? <a href="#artistDev" class="svc-jump">Artist development</a> is our best-value package, with limited availability.</p></div>
+<ol class="how" aria-label="How booking works"><li><b>01</b><span><strong>Tell us what you need</strong>Message us on WhatsApp with the service, your music and your dates.</span></li><li><b>02</b><span><strong>We send a quote</strong>We match you with the right person in the network and confirm the price and times.</span></li><li><b>03</b><span><strong>Book in</strong>A 50% deposit by payment link confirms your booking.</span></li></ol>
 <div class="svc-grid">
 <article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
 <div class="svc-top"><div><span class="svc-tag">Monthly package · <span style="white-space:nowrap">3-month minimum</span></span><h3>Artist development</h3></div><b>£300<small>/month</small></b></div>
@@ -756,9 +764,6 @@ setTimeout(function(){inp.focus({preventScroll:true})},1200)})();</script>
 <div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener">Follow @theaudiobox_</a></div>
 </div></div></section>
 <section class="s" id="team"><div class="wrap">
-<div class="sh"><h2>The team</h2><p>The people behind the sessions, the mixes and the spotlights.</p></div>
-<div class="team-grid" id="teamGrid"></div>
-<p class="team-empty" id="teamEmpty">Team profiles are coming soon.</p>
 <div class="ab-two team-join">
 <div><span class="eyebrow">Join TAB</span><h2>Engineer, producer or creative?</h2></div>
 <div><p>Do one of those things yourself? DM us with a link to your work to join the team. Need someone for your project? Tell us what you're working on and we'll connect you with the right person.</p><div class="cta-row"><a class="btn ghost" data-enquire href="#" target="_blank" rel="noopener">Get in touch</a></div></div>
