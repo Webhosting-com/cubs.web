@@ -173,6 +173,13 @@ def sB(p):
     footer(img, p.get('footl', 'Artist spotlight'), p.get('footr', ''), mix(BG, INK, .75)); return img
 
 def sC(p):
+    if not p.get('photo'):
+        img = Image.new('RGB', (W, H), CREAM); logo(img, '-dark'); pill(img, p.get('pill', 'Quote'), DARK)
+        d = ImageDraw.Draw(img); quote = '“' + p['quote'].strip('"“”') + '”'
+        size = p.get('hsize', 104)
+        spaced(d, (M, 400), p.get('kicker', 'Quote').upper(), I(26, 'Bold'), O, 4)
+        headline(img, quote, M, 460, size, DARK, lh=1.08, max_lines=5)
+        footer(img, p.get('footl', 'The Audio Box'), p.get('footr', '@theaudiobox_'), mix(CREAM, DARK, .75)); return img
     img = Image.new('RGB', (W, H), CREAM); ph = cover(p['photo'], W, H - 520, tuple(p.get('pos', (0.5, 0.25)))); img.paste(ph, (0, 0))
     logo(img, '')
     d = ImageDraw.Draw(img); quote = '“' + p['quote'].strip('"“”') + '”'
