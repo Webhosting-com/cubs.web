@@ -36,6 +36,9 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(11,10,9,.88);backdr
 @media(max-width:600px){.logo-img{height:32px}}
 .entry{position:fixed;inset:0;z-index:9999;background:#0B0A09;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease,visibility .9s}
 .entry.out{opacity:0;visibility:hidden}
+html.member .entry.reopen{display:flex}
+.entry-x{display:none;position:absolute;top:22px;right:22px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,232,223,.25);background:rgba(11,10,9,.5);color:#EDE8DF;font-size:26px;line-height:1;cursor:pointer}
+.entry.reopen .entry-x{display:block}.entry-x:hover{border-color:#F04A12}
 .glow{position:absolute;inset:-20%;filter:blur(55px);pointer-events:none}
 .glow i{position:absolute;border-radius:50%;display:block}
 .glow .ring{width:110vmax;height:110vmax;left:38%;top:-38%;background:radial-gradient(circle,transparent 54%,#2a0a02 58%,#F04A12 62%,#FFB060 65.5%,#F04A12 69%,#7a1e08 73%,transparent 78%);animation:ringDrift 22s ease-in-out infinite alternate}
@@ -695,6 +698,7 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 <body>
 <div class="entry" id="entry" role="dialog" aria-modal="true" aria-label="Join The Audio Box">
 <div class="glow" aria-hidden="true"><i class="cool"></i><i class="fill"></i><i class="ring"></i></div><div class="grain" aria-hidden="true"></div>
+<button type="button" class="entry-x" id="entryX" aria-label="Close">×</button>
 <div class="entry-in">
 <img class="fu" src="assets/tab-logo.svg" alt="The Audio Box" width="520" height="138">
 <p class="entry-line fu fu2">Studio sessions. Online mixes. <span style="white-space:nowrap">One network.</span></p>
@@ -704,8 +708,8 @@ a.sl{text-decoration:none;transition:border-color .2s,transform .2s}a.sl:hover{b
 <p class="entry-small fu fu3"><span id="gateNote">Members only. Free to join: weekly blog, artist spotlights, studio bookings and everything on the site.</span><br><button type="button" class="gate-swap" id="gateSwap">Already a member? Sign in</button></p>
 </div>
 </div>
-<script>(function(){var e=document.getElementById('entry');if(document.documentElement.classList.contains('member')){e.remove();return}
-document.body.classList.add('entry-lock');var GATE_API='' /* members' gate worker URL, e.g. https://tab-gate.NAME.workers.dev */,NEWS='https://audios-newsletter.beehiiv.com/subscribe',join=true,
+<script>(function(){var e=document.getElementById('entry'),isM=document.documentElement.classList.contains('member');
+if(!isM)document.body.classList.add('entry-lock');var GATE_API='' /* members' gate worker URL, e.g. https://tab-gate.NAME.workers.dev */,NEWS='https://audios-newsletter.beehiiv.com/subscribe',join=true,
 f=document.getElementById('gateForm'),inp=document.getElementById('gateEmail'),btn=document.getElementById('gateBtn'),note=document.getElementById('gateNote'),sw=document.getElementById('gateSwap'),err=document.getElementById('gateErr');
 var bh=document.getElementById('bhJoin'),bhOK=!GATE_API;
 function mode(){var useBh=join&&bhOK;bh.hidden=!useBh;f.hidden=useBh;btn.textContent=join?'Join & enter':'Sign in';note.textContent=join?'Members only. Free to join: weekly blog, artist spotlights, studio bookings and everything on the site.':'Sign in with the email you joined with.';sw.textContent=join?'Already a member? Sign in':'New here? Join free';err.textContent=''}
@@ -713,7 +717,12 @@ mode();
 setTimeout(function(){if(bhOK&&!bh.querySelector('iframe,form,div')){bhOK=false;mode()}},7000);
 sw.addEventListener('click',function(){join=!join;mode();if(!f.hidden)inp.focus()});
 function enter(){try{localStorage.setItem('tab_member','1');localStorage.setItem('tab_guides_member','1')}catch(x){}
-e.classList.add('out');document.body.classList.remove('entry-lock');document.documentElement.classList.add('member');setTimeout(function(){e.remove()},950)}
+e.classList.add('out');document.body.classList.remove('entry-lock');document.documentElement.classList.add('member');setTimeout(function(){e.classList.remove('reopen')},950)}
+window.tabJoin=function(){join=true;mode();e.classList.remove('out');e.classList.add('reopen');document.body.classList.add('entry-lock');setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},300)};
+document.getElementById('entryX').addEventListener('click',function(){e.classList.add('out');document.body.classList.remove('entry-lock');setTimeout(function(){e.classList.remove('reopen')},950);if(location.hash==='#join')history.replaceState(null,'',location.pathname+location.search)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&e.classList.contains('reopen'))document.getElementById('entryX').click()});
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-join]');if(a){ev.preventDefault();window.tabJoin()}});
+if(isM&&location.hash==='#join')window.tabJoin();
 f.addEventListener('submit',function(ev){ev.preventDefault();var m=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.textContent='Enter a valid email address.';inp.focus();return}
 if(!GATE_API){if(join)window.open(NEWS+'?email='+encodeURIComponent(m)+'&utm_source=site_gate','_blank','noopener');enter();return}
 var label=btn.textContent;btn.disabled=true;btn.textContent=join?'Joining…':'Checking…';err.textContent='';
@@ -722,14 +731,14 @@ btn.disabled=false;btn.textContent=label;
 if(d&&d.member){enter();return}
 if(!join){sw.click();inp.value=m;err.textContent="We couldn't find that email on the list. Join free below.";return}
 err.textContent='Something went wrong joining. Try again in a moment.'}).catch(function(){btn.disabled=false;btn.textContent=label;err.textContent='Something went wrong. Try again in a moment.'})});
-setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</script>
+if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</script>
 <header class="site"><div class="wrap"><div class="bar">
 <a class="logo" href="#top" aria-label="The Audio Box"><img class="logo-img" src="assets/tab-logo.svg" alt="The Audio Box" width="151" height="40"></a>
-<nav class="main"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="#work" data-worklink>Our work</a><a href="#subscribe">Subscribe</a></nav>
+<nav class="main"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="#work" data-worklink>Our work</a><a href="#join" data-join>Subscribe</a></nav>
 <a class="ig" data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener" aria-label="Instagram @theaudiobox_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="t">@theaudiobox_</span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></div>
-<div class="drawer"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="#work" data-worklink>Our work</a><a href="#subscribe">Join the mailing list</a></div></header>
+<div class="drawer"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="#work" data-worklink>Our work</a><a href="#join" data-join>Join the mailing list</a></div></header>
 
 <main id="top">
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
@@ -793,7 +802,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 <div class="blog-grid"><figure class="blog-photo"><img src="blog-cubs-desk.jpg" alt="TAB at the mixing desk, black and white" loading="lazy" width="1000" height="1500"><figcaption>TAB in the studio</figcaption></figure><div class="blog-main">
 <div class="sh blog-head"><h2>The blog</h2><div class="spot-nav" id="blogNav" hidden><span class="spot-count" id="blogCount" aria-live="polite">01 / 01</span><button type="button" class="arrow ghost" id="blogPrev" aria-label="Previous post" disabled>&larr;</button><button type="button" class="arrow" id="blogNext" aria-label="Next post">&rarr;</button></div></div>
 <div class="posts" id="postList"></div>
-<div class="cta-row blog-more"><a class="btn ghost" data-news-home href="#" target="_blank" rel="noopener">All posts</a><a class="btn" href="#subscribe">Get it every Friday</a></div>
+<div class="cta-row blog-more"><a class="btn ghost" data-news-home href="#" target="_blank" rel="noopener">All posts</a><a class="btn" href="#join" data-join>Get it every Friday</a></div>
 </div></div>
 <div class="guides" id="guides"><!--GUIDES-->
 <div class="guides-head"><div><span class="eyebrow">Free from TAB</span><h3 class="guides-title">Guidance sheets</h3><p>Step-by-step guidance on sending stems, bouncing files, using plug-ins and more. Free for TAB mailing list members. Join once to unlock every sheet.</p></div></div>
@@ -823,7 +832,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 <span class="eyebrow">The TAB mailing list</span>
 <h2>Every Friday.<br><span>In your inbox.</span></h2>
 <p class="lead">The weekly blog, how hits were made, lessons from the studio and the artists we think you should know. One email a week, no spam.</p>
-<div class="cta-row"><a class="btn" data-news href="#" target="_blank" rel="noopener">Join the mailing list</a><a class="btn ghost" data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener">Know an artist? DM us</a></div>
+<div class="cta-row"><a class="btn" data-join href="#join">Join the mailing list</a><a class="btn ghost" data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener">Know an artist? DM us</a></div>
 <p class="fine">Free. Unsubscribe any time. <a href="#privacy">Privacy</a></p>
 </div></div></section>
 </main>
@@ -900,7 +909,7 @@ setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200)})();</
 
 <footer class="site"><div class="wrap">
 <div class="big" aria-hidden="true">The Audio Box</div>
-<div class="foot"><div class="links"><a data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener">Instagram @theaudiobox_</a><a href="#blog">Blog</a><a href="#guides">Guidance sheets</a><a href="#subscribe">Mailing list</a><a href="#work" data-worklink>Our work</a><a href="mailto:theaudiobox.pr@gmail.com">theaudiobox.pr@gmail.com</a><a href="#privacy">Privacy</a></div>
+<div class="foot"><div class="links"><a data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener">Instagram @theaudiobox_</a><a href="#blog">Blog</a><a href="#guides">Guidance sheets</a><a href="#join" data-join>Mailing list</a><a href="#work" data-worklink>Our work</a><a href="mailto:theaudiobox.pr@gmail.com">theaudiobox.pr@gmail.com</a><a href="#privacy">Privacy</a></div>
 <div>© <span data-year></span> The Audio Box</div></div></div></footer>
 <script>/* ============ EDIT ME ============ */
 // Team on the About us page: add { name, role, photo } (photo = image path, e.g. 'team/name.jpg')
