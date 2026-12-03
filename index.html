@@ -1128,7 +1128,7 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
   const ph0 = a => (a.photos || [])[0];
   list.innerHTML = live.map((a, i) => { const p = ph0(a); return `<article class="sp-item">
     <div class="sp-ph" data-spread="${i}"><div class="poster">${esc(a.name[0].toUpperCase())}</div>${p ? `<img src="${esc(p.src)}" alt="${esc(a.name)}" loading="lazy" onerror="this.remove()" style="object-position:${esc(p.pos || '50% 20%')}">` : ''}</div>
-    <div><span class="eyebrow">Spotlight ${pad(no(a, i))}</span><h3>${esc(a.name)}</h3><span class="handle">@${esc(a.handle)}</span>${cut(a.bio) ? `<p>${esc(cut(a.bio))}</p>` : ''}
+    <div><span class="eyebrow">Spotlight ${pad(no(a, i))}${a.titles ? ' · ' + esc(a.titles) : ''}</span><h3>${esc(a.name)}</h3><span class="handle">@${esc(a.handle)}</span>${cut(a.bio) ? `<p>${esc(cut(a.bio))}</p>` : ''}
     <div class="cta-row"><button type="button" class="btn" data-spread="${i}">Read more</button><a class="btn ghost" href="https://instagram.com/${esc(a.handle)}" target="_blank" rel="noopener">Instagram</a></div></div></article>`; }).join('');
   const faces = document.getElementById('spotFaces');
   if (faces) faces.innerHTML = live.slice(-4).reverse().map(a => { const p = ph0(a); return `<span>${p ? `<img src="${esc(p.src)}" alt="" onerror="this.remove()" style="object-position:${esc(p.pos || '50% 20%')}">` : ''}<b>${esc(a.name)}</b></span>`; }).join('');
@@ -1137,7 +1137,7 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
   function open(i) {
     const a = live[i], ph = (a.photos || []).slice(0, 2);
     body.innerHTML = `${ph.length ? `<div class="sm-photos${ph.length === 1 ? ' one' : ''}">${ph.map(p => `<img src="${esc(p.src)}" alt="${esc(a.name)}" style="object-position:${esc(p.pos || '50% 20%')}">`).join('')}</div>` : ''}
-      <span class="eyebrow">Artist spotlight ${pad(no(a, i))}</span><h2 id="smName">${esc(a.name)}</h2><span class="handle">@${esc(a.handle)}</span>
+      <span class="eyebrow">Artist spotlight ${pad(no(a, i))}${a.titles ? ' · ' + esc(a.titles) : ''}</span><h2 id="smName">${esc(a.name)}</h2><span class="handle">@${esc(a.handle)}</span>
       ${article(a.bio)}${article(a.article)}${!a.bio && !a.article ? '<p>Full feature coming soon. Follow them on Instagram in the meantime.</p>' : ''}
       ${rel(a)}<div class="cta-row" style="margin-top:26px"><a class="btn" href="https://instagram.com/${esc(a.handle)}" target="_blank" rel="noopener">See ${esc(a.name)} on Instagram</a><a class="btn ghost" href="#spotlights-feature" data-smclose>Get featured</a></div>`;
     back = document.activeElement; modal.hidden = false; document.body.classList.add('sm-lock'); card.scrollTop = 0; card.focus();

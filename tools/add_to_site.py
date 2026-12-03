@@ -26,7 +26,7 @@ if kind == 'spotlight':
     else: print('WARNING: only one photo given, second frame will be empty', file=sys.stderr)
     if J(d['name']) in s.split('const SPOTLIGHTS')[1].split('\n];')[0]: sys.exit('already on the site')
     rel = d.get('release')
-    extra = ''.join(', %s: %s' % (k, J(d[k])) for k in ('num', 'liveFrom') if d.get(k))
+    extra = ''.join(', %s: %s' % (k, J(d[k])) for k in ('num', 'liveFrom', 'titles', 'article') if d.get(k))
     entry = (('  { name: %s' + extra.replace('%', '%%') + ', handle: %s, bio: %s,\n    photos: [%s],\n    release: %s },\n')
              % (J(d['name']), J(d['handle'].lstrip('@')), J(d.get('bio', '')), ', '.join('{ src: %s, pos: %s }' % (J(a), J(b)) for a, b in phs),
                 J(rel) if rel else "{ url: 'https://instagram.com/" + d['handle'].lstrip('@') + "', verb: 'Follow', title: '@" + d['handle'].lstrip('@') + "', by: 'Instagram' }"))
