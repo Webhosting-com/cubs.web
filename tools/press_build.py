@@ -20,7 +20,9 @@ press/src/SLUG.json
   "embed": "spotify or youtube URL (optional)",
   "links": [{"label": "Spotify", "url": "..."}],
   "body": "paragraphs separated by blank lines; '## Heading'; '[quote]' places the pull quote; '[photo]' places the second image",
-  "quote": {"text": "...", "by": "1Fourteen4"}
+  "quote": {"text": "...", "by": "1Fourteen4"},
+  "quoteKicker": "In his words",                 (optional; default "In their words")
+  "carousel": [{"pill": "The story", "headline": "Some records are made for the *moment.*", "body": "..."}, ...]   (optional Instagram carousel text slides)
 }
 """
 import glob, html, json, os, re, sys
@@ -125,11 +127,25 @@ def build():
     print(len(live), 'live')
 
 def ig(slug):
+    """Cover post ig/press/SLUG.jpg, plus a carousel ig/press/SLUG-01.jpg… when the src has "carousel":
+    [{"pill","headline","body"}, …] text slides. Carousel = cover, first text slide, quote (if any), other text slides, release slide (if art)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tab_v2
     d = json.load(open(os.path.join(ROOT, f'press/src/{slug}.json'), encoding='utf-8'))
     x, y = [float(v.strip('%')) / 100 for v in d.get('pos', '50% 20%').split()]
     os.makedirs(os.path.join(ROOT, 'ig/press'), exist_ok=True); out = os.path.join(ROOT, f'ig/press/{slug}.jpg')
-    tab_v2.render({'style': 'P', 'photo': os.path.join(ROOT, d['photo']), 'pos': [x, y], 'pill': d.get('kicker', 'New music'), 'headline': d['title'], 'body': d.get('igLine', '')}, out); print('ig', out)
+    photo = os.path.join(ROOT, d['photo']); cov = {'style': 'P', 'photo': photo, 'pos': [x, y], 'pill': d.get('kicker', 'New music'), 'headline': d['title'], 'body': d.get('igLine', '')}
+    tab_v2.render(cov, out); print('ig', out)
+    car = [c for c in d.get('carousel') or [] if c.get('headline')]
+    if not car: return
+    q = (d.get('quote') or {}).get('text'); r = d.get('release') or {}
+    slides = [dict(cov, footr='Swipe →'), {'style': 'PT', **car[0]}]
+    if q: slides.append({'style': 'PQ', 'photo': photo, 'pos': [x, max(0, y - 0.06)], 'quote': q, 'kicker': d.get('quoteKicker', 'In their words')})
+    slides += [{'style': 'PT', **c} for c in car[1:]]
+    if d.get('art'): slides.append({'style': 'PR', 'art': os.path.join(ROOT, d['art']), 'pill': 'Out now', 'title': r.get('title', ''), 'sub': f"{d['artist']} · {d.get('igLine', '').rstrip('.')}\nRead the full write-up on TAB Press: link in bio"})
+    n = len(slides)
+    for i, sp in enumerate(slides, 1):
+        if i > 1: sp.setdefault('footr', f'{i}/{n}')
+        o = os.path.join(ROOT, f'ig/press/{slug}-{i:02d}.jpg'); tab_v2.render(sp, o); print('slide', o)
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'ig': ig(sys.argv[2])

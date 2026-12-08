@@ -296,7 +296,48 @@ def sP(p):
     if body: para(img, body, M, y + 8, 32, mix(BG, INK, .85), W - 2 * M)
     footer(img, p.get('footl', 'TAB Press'), p.get('footr', 'Read it: link in bio'), mix(BG, INK, .75)); return img
 
-STYLES = dict(P=sP, A=sA, B=sB, C=sC, D=sD, E=sE, F=sF, G=sG, H=sH, I=sI)
+def press_logo_dark(img, x=M, y=M, h=54):
+    svg = os.path.join(ASSETS, 'tab-logo-black.svg'); out = tempfile.mktemp(suffix='.png')
+    subprocess.run(['rsvg-convert', '-h', str(h), svg, '-o', out], check=True)
+    L = Image.open(out).convert('RGBA'); img.paste(L, (x, y), L)
+    d = ImageDraw.Draw(img); f = U(round(h * 0.3), 500); sp = h * 0.13; t = 'PRESS'
+    tw = sum(d.textlength(c, font=f) + sp for c in t) - sp; cx = x + L.width / 2; ty = y + h + round(h * 0.2)
+    spaced(d, (cx - tw / 2, ty), t, f, DARK, sp)
+    ry = ty + round(h * 0.17); gap = h * 0.25
+    d.rectangle([x, ry, cx - tw / 2 - gap, ry + 2], fill=O); d.rectangle([cx + tw / 2 + gap, ry, x + L.width, ry + 2], fill=O)
+
+def sPT(p):
+    """TAB Press carousel text slide: glow, press lockup, pill, headline, body."""
+    img = glow(0.75); press_logo(img); pill(img, p.get('pill', 'The story'), INK)
+    y = headline(img, p['headline'], M, p.get('top', 400), p.get('hsize', 92), INK, max_lines=4)
+    if p.get('body'): para(img, p['body'], M, y + 30, 36, mix(BG, INK, .86), W - 2 * M, lh=1.5)
+    footer(img, p.get('footl', 'TAB Press'), p.get('footr', ''), mix(BG, INK, .7)); return img
+
+def sPQ(p):
+    """TAB Press quote slide: photo top, cream panel with the artist's words."""
+    img = Image.new('RGB', (W, H), CREAM); ph = cover(p['photo'], W, H - 600, tuple(p.get('pos', (0.5, 0.2)))); img.paste(ph, (0, 0))
+    vgrad(img, [(0, .5), (.16, 0), (1, 0)])
+    press_logo(img)
+    d = ImageDraw.Draw(img); quote = '“' + p['quote'].strip('"“”') + '”'
+    size = p.get('hsize', 54); lines = wrap_tokens(d, quote, U(size), W - 2 * M)
+    while len(lines) > 5 and size > 40: size -= 2; lines = wrap_tokens(d, quote, U(size), W - 2 * M)
+    top = H - 150 - len(lines) * int(size * 1.18)
+    spaced(d, (M, top - 58), p.get('kicker', 'In his words').upper(), I(26, 'Bold'), O, 4)
+    headline(img, quote, M, top, size, DARK, lh=1.18, max_lines=5)
+    footer(img, p.get('footl', 'TAB Press'), p.get('footr', ''), mix(CREAM, DARK, .7)); return img
+
+def sPR(p):
+    """TAB Press release slide: cover art, title, out-now line, where to read."""
+    img = glow(0.9); press_logo(img); pill(img, p.get('pill', 'Out now'), O, filled=True, textcol=DARK)
+    a = 600; art = cover(p['art'], a, a, (0.5, 0.5)); x = (W - a) // 2; y = 230
+    sh = Image.new('RGBA', (a + 80, a + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([40, 50, a + 40, a + 60], fill=(0, 0, 0, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(24)); img.paste(sh, (x - 40, y - 40), sh); img.paste(art, (x, y))
+    d = ImageDraw.Draw(img); f = U(76); t = p['title']; tw = d.textlength(t, font=f)
+    d.text(((W - tw) / 2, y + a + 52), t, font=f, fill=INK)
+    para(img, p.get('sub', ''), M, y + a + 160, 32, mix(BG, INK, .85), W - 2 * M, align='center')
+    footer(img, p.get('footl', 'TAB Press'), p.get('footr', ''), mix(BG, INK, .7)); return img
+
+STYLES = dict(PT=sPT, PQ=sPQ, PR=sPR, P=sP, A=sA, B=sB, C=sC, D=sD, E=sE, F=sF, G=sG, H=sH, I=sI)
 
 def render(spec, out):
     img = STYLES[spec['style'].upper()](spec)
