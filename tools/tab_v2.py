@@ -15,6 +15,7 @@ F before/after   headline                              mix reel cover
 G credit         cover (image path), title, sub, roles credit from Our work
 H big number     photo (optional), big, unit, line, bullets[]   services
 I push           headline                              Monday push (cable motif)
+P press          photo, pos, headline, body, pill       TAB Press write-up cover
 """
 import json, os, subprocess, sys, tempfile, math
 import numpy as np
@@ -263,7 +264,39 @@ def sI(p):
     d = ImageDraw.Draw(img); d.rounded_rectangle([990, 870, 1060, 912], radius=10, fill=O); d.rectangle([1060, 882, 1080, 900], fill=INK)
     footer(img, p.get('footl', 'The Audio Box'), p.get('footr', '@theaudiobox_'), mix(BG, INK, .75)); return img
 
-STYLES = dict(A=sA, B=sB, C=sC, D=sD, E=sE, F=sF, G=sG, H=sH, I=sI)
+
+def press_logo(img, x=M, y=M, h=54):
+    """TAB Press lockup: white TAB logo with small PRESS centred beneath between orange rules."""
+    svg = os.path.join(ASSETS, 'tab-logo-white.svg'); out = tempfile.mktemp(suffix='.png')
+    subprocess.run(['rsvg-convert', '-h', str(h), svg, '-o', out], check=True)
+    L = Image.open(out).convert('RGBA'); img.paste(L, (x, y), L)
+    d = ImageDraw.Draw(img); f = U(round(h * 0.3), 500); sp = h * 0.13; t = 'PRESS'
+    tw = sum(d.textlength(c, font=f) + sp for c in t) - sp; cx = x + L.width / 2; ty = y + h + round(h * 0.2)
+    spaced(d, (cx - tw / 2, ty), t, f, INK, sp)
+    ry = ty + round(h * 0.17); gap = h * 0.25
+    d.rectangle([x, ry, cx - tw / 2 - gap, ry + 2], fill=O); d.rectangle([cx + tw / 2 + gap, ry, x + L.width, ry + 2], fill=O)
+
+def sP(p):
+    """TAB Press write-up cover: full photo, press lockup, kicker pill, headline (*orange*), standfirst."""
+    img = cover(p['photo'], W, H, tuple(p.get('pos', (0.5, 0.2))))
+    vgrad(img, [(0, .6), (.2, 0), (.42, 0), (.72, .9), (1, .97)])
+    press_logo(img); pill(img, p.get('pill', 'New music'), O, filled=True, textcol=DARK)
+    size = p.get('hsize', 92); d = ImageDraw.Draw(img)
+    lines = wrap_tokens(d, p['headline'], U(size), W - 2 * M)
+    while len(lines) > 4 and size > 56: size -= 4; lines = wrap_tokens(d, p['headline'], U(size), W - 2 * M)
+    body = p.get('body', ''); bl = 0
+    if body:
+        f = I(32, 'Regular'); cur = ''; bl = 1
+        for w in body.split(' '):
+            t = (cur + ' ' + w).strip()
+            if cur and d.textlength(t, font=f) > W - 2 * M: bl += 1; cur = w
+            else: cur = t
+    top = H - 150 - (bl * 46 + 22 if body else 0) - len(lines) * int(size * 1.02)
+    y = headline(img, p['headline'], M, top, size, INK, max_lines=4)
+    if body: para(img, body, M, y + 8, 32, mix(BG, INK, .85), W - 2 * M)
+    footer(img, p.get('footl', 'TAB Press'), p.get('footr', 'Read it: link in bio'), mix(BG, INK, .75)); return img
+
+STYLES = dict(P=sP, A=sA, B=sB, C=sC, D=sD, E=sE, F=sF, G=sG, H=sH, I=sI)
 
 def render(spec, out):
     img = STYLES[spec['style'].upper()](spec)
