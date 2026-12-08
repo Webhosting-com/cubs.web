@@ -18,26 +18,72 @@
   "50% 50%",
   "50% 40%"
  ],
- "credit": "",
+ "credit": "Photography by [[photographer’s name]]",
  "bio": "CHINKZ is a UK artist blending melodic rap with honest storytelling, creating music that explores ambition, relationships, loyalty and the emotional cost of chasing success.\n\nRooted in real experiences rather than personas, his records combine reflective lyricism with understated melodies, turning late-night thoughts into songs that stay with listeners long after they end.",
  "release": {
   "title": "Hard To Understand",
   "date": "Out Friday 18 December 2026",
   "label": "via DistroKid",
-  "url": "",
-  "art": "",
-  "about": ""
+  "verb": "Pre-save",
+  "url": "[[DistroKid pre-save link]]",
+  "art": "epk/img/f2d44a465c-art.jpg",
+  "about": "[[One or two lines on the song: what it’s about and who produced it]]"
  },
- "quote": {},
- "highlights": {},
- "stats": [],
- "press": [],
+ "quote": {
+  "text": "[[A quote from CHINKZ about “Hard To Understand”, in his own words]]",
+  "by": "CHINKZ"
+ },
+ "highlights": {
+  "title": "Highlights",
+  "items": [
+   "[[Live shows]]",
+   "[[Radio, playlists or press]]"
+  ]
+ },
+ "stats": [
+  {
+   "n": "[[number]]",
+   "label": "[[e.g. Spotify monthly listeners]]"
+  },
+  {
+   "n": "[[number]]",
+   "label": "[[e.g. Instagram followers]]"
+  }
+ ],
+ "press": [
+  {
+   "text": "[[Press quote, if any]]",
+   "by": "[[Outlet]]"
+  }
+ ],
  "links": [
+  {
+   "label": "Spotify",
+   "url": "[[link]]"
+  },
+  {
+   "label": "Apple Music",
+   "url": "[[link]]"
+  },
+  {
+   "label": "YouTube",
+   "url": "[[link]]"
+  },
+  {
+   "label": "TikTok",
+   "url": "[[link]]"
+  },
   {
    "label": "Instagram @chinkzofficial",
    "url": "https://instagram.com/chinkzofficial"
   }
  ],
- "contact": {},
+ "contact": {
+  "title": "Management & bookings",
+  "name": "[[Manager’s name]]",
+  "company": "",
+  "email": "chinkzsound@gmail.com",
+  "phone": ""
+ },
  "credit_tab": true
 }

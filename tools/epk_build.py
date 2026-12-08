@@ -10,7 +10,8 @@ SLUG.json
   "colors": {"bg": "#111", "ink": "#f4f1ec", "accent": "#f5b14c"} | {} (auto from the first photo),
   "photos": ["path.jpg", ...], "pos": ["50% 20%", ...], "credit": "Photography by …",
   "bio": "paragraphs, blank line between",
-  "release": {"title", "date", "label", "url", "art": "path.jpg", "about": "one or two lines"},
+  "release": {"title", "date", "label", "url", "verb": "Stream" | "Pre-save", "art": "path.jpg", "about": "one or two lines"},
+  Any text written as [[like this]] is shown as a highlighted "still to add" placeholder (links/urls too).
   "quote": {"text", "by"},
   "highlights": {"title": "Selected live appearances", "items": ["Afro Diverse", "QUBE"]},
   "stats": [{"n": "250K", "label": "Spotify streams"}],
@@ -81,11 +82,12 @@ def build_html(d, base):
     if ff == 'Anton.ttf': faces += f"@font-face{{font-family:Anton;src:url({font_url(ff)})}}"
     if ff == 'Unbounded.ttf': faces += f"@font-face{{font-family:Unbounded;src:url({font_url(ff)});font-weight:200 900}}"
     r = d.get('release') or {}; q = d.get('quote') or {}; hl = d.get('highlights') or {}; c = d.get('contact') or {}
-    links = ''.join(f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in d.get('links', []) if l.get('url'))
+    ph = lambda u: str(u or '').startswith('[[')
+    links = ''.join(f'<span class="todo-l">{E(l["label"])} {E(l["url"])}</span>' if ph(l.get('url')) else f'<a href="{E(l["url"])}">{E(l["label"])}</a>' for l in d.get('links', []) if l.get('url'))
     name = d['artist']; nsize = min(150, int(1500 / max(6, len(name)) * scale * (1.5 if d.get('style', 'bold') == 'bold' else 1)))
     hero = f'<div class="hero" style="background-image:url({data_url(photos[0])});background-position:{E(pos[0])}"></div>' if photos else ''
     rel = f'''<section class="rel"><h3>Music</h3>{f'<img src="{data_url(P(r["art"]), 700)}" alt="">' if r.get('art') else ''}<div><b class="hd t">{E(r.get('title'))}</b>
-<span class="meta">{E(' / '.join(x for x in [r.get('date'), r.get('label')] if x))}</span>{f'<p>{E(r["about"])}</p>' if r.get('about') else ''}{f'<a class="go" href="{E(r["url"])}">Stream {E(r.get("title", ""))} →</a>' if r.get('url') else ''}</div></section>''' if r.get('title') else ''
+<span class="meta">{E(' / '.join(x for x in [r.get('date'), r.get('label')] if x))}</span>{f'<p>{E(r["about"])}</p>' if r.get('about') else ''}{(f'<span class="go">{E(r.get("verb", "Stream"))} {E(r.get("title", ""))} → {E(r["url"])}</span>' if ph(r.get('url')) else f'<a class="go" href="{E(r["url"])}">{E(r.get("verb", "Stream"))} {E(r.get("title", ""))} →</a>') if r.get('url') else ''}</div></section>''' if r.get('title') else ''
     quote = f'<blockquote><p>“{E(q["text"].strip("“”\""))}”</p><cite>{E(q.get("by", name))}</cite></blockquote>' if q.get('text') else ''
     hls = f'<section class="hl"><h3>{E(hl.get("title", "Highlights"))}</h3>{"".join(f"<b class=\"hd\">{E(i)}</b>" for i in hl.get("items", []))}</section>' if hl.get('items') else ''
     contact = f'''<section class="ct"><h3>{E(c.get('title', 'Bookings & press'))}</h3><div><span>{E(' / '.join(x for x in [c.get('name'), c.get('company')] if x))}</span>{f'<a href="mailto:{E(c["email"])}">{E(c["email"])}</a>' if c.get('email') else ''}{f'<span>{E(c["phone"])}</span>' if c.get('phone') else ''}</div></section>''' if any(c.get(k) for k in ('name', 'email', 'phone')) else ''
@@ -121,6 +123,8 @@ blockquote{{margin:4mm 0 0;padding-left:4mm;border-left:2px solid var(--ac)}}blo
 footer{{margin-top:auto;padding-top:5mm;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4mm}}
 .ct{{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;background:color-mix(in srgb,var(--ink) 6%,transparent);border-left:2px solid var(--ac);padding:4mm 5mm}}.ct h3{{margin:0 0 1.5mm}}.ct div{{display:flex;flex-direction:column;gap:.5mm;font-weight:600}}.ct div:last-child{{align-items:flex-end;text-align:right}}
 nav{{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.5pt}}
+.todo{{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);outline:1px dashed var(--ac);outline-offset:1px;border-radius:2px;padding:0 1.2mm;font-weight:600;font-style:normal;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.hd .todo{{font-size:.5em;vertical-align:middle}}.todo-l{{font-weight:600}}
 .tabc{{font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}}
 .credit{{font-size:7.5pt;color:var(--dim);position:relative;z-index:2}}
 .mini{{display:flex;justify-content:space-between;align-items:baseline;padding:11mm 0 6mm;border-bottom:1px solid var(--line);margin-bottom:6mm}}.mini b{{font-size:22pt}}.mini span{{color:var(--dim);font-weight:600}}
@@ -133,6 +137,7 @@ nav{{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.5pt}}
 <div class="cols"><div class="bio"><h3>Biography</h3>{paras(d.get('bio'))}{quote}</div><div class="side">{rel}{hls}</div></div>
 {f'<div class="credit" style="margin-top:3mm">{E(d["credit"])}</div>' if d.get('credit') and not p2 else ''}
 <footer>{contact}{f'<nav>{links}</nav>' if links and not p2 else ''}{tabc if not p2 else ''}</footer></div>{p2}'''
+    body = re.sub(r'\[\[(.+?)\]\]', r'<mark class="todo">\1</mark>', body)
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}{FIT}</body></html>', col
 
 FIT = '''<script>
