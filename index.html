@@ -86,7 +86,19 @@ nav.main a:hover{color:var(--ink)}
 .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.drawer{display:none}
+.drawer{display:none}.mdd{display:none}
+[data-presslink][hidden],[data-worklink][hidden]{display:none!important}
+/* desktop: small dropdown menu next to Instagram (Dec 2026) */
+@media(min-width:761px){
+  nav.main{display:none}.ig{margin-left:auto}
+  .mdd{display:inline-flex;align-items:center;gap:6px;border:1px solid #333;border-radius:999px;padding:8px 14px;background:none;color:var(--ink);font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
+  .mdd:hover,.mdd[aria-expanded="true"]{border-color:var(--accent)}
+  .mdd svg{width:12px;height:12px;transition:transform .2s}.mdd[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .drawer{display:block;position:absolute;top:58px;right:max(22px,calc((100vw - 1180px)/2 + 22px));min-width:210px;background:#141210;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:70}
+  .drawer.open{opacity:1;visibility:visible;transform:none}
+  .drawer a{display:block;padding:11px 14px;border-radius:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .drawer a:hover{background:rgba(237,232,223,.06);color:var(--ink)}
+}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#0B0A09;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:16px 28px;border:1px solid var(--accent);border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
@@ -737,6 +749,7 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <a class="logo" href="#top" aria-label="The Audio Box"><img class="logo-img" src="assets/tab-logo.svg" alt="The Audio Box" width="151" height="40"></a>
 <nav class="main"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="/press/" data-presslink hidden>TAB Press</a><a href="#work" data-worklink>Our work</a><a href="#join" data-join>Subscribe</a></nav>
 <a class="ig" data-insta href="https://instagram.com/theaudiobox_" target="_blank" rel="noopener" aria-label="Instagram @theaudiobox_"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="t">@theaudiobox_</span></a>
+<button class="mdd" type="button" aria-label="Menu" aria-expanded="false">Menu<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></div>
 <div class="drawer"><a href="#services">Services</a><a href="#blog">Blog</a><a href="#spotlights">Spotlights</a><a href="/press/" data-presslink hidden>TAB Press</a><a href="#work" data-worklink>Our work</a><a href="#join" data-join>Join the mailing list</a></div></header>
@@ -1002,9 +1015,12 @@ const fmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'n
 
 // ---------- mobile menu ----------
 (function () {
-  const b = document.querySelector('.burger'), d = document.querySelector('.drawer'); if (!b || !d) return;
-  const set = o => { b.classList.toggle('open', o); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  const b = document.querySelector('.burger'), d = document.querySelector('.drawer'), m = document.querySelector('.mdd'); if (!b || !d) return;
+  const set = o => { b.classList.toggle('open', o); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (m) m.setAttribute('aria-expanded', o ? 'true' : 'false'); };
   b.addEventListener('click', () => set(!d.classList.contains('open')));
+  if (m) m.addEventListener('click', e => { e.stopPropagation(); set(!d.classList.contains('open')); });
+  document.addEventListener('click', e => { if (d.classList.contains('open') && !e.target.closest('.drawer,.burger,.mdd')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.classList.contains('open')) set(false); });
   d.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
 })();
 
