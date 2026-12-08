@@ -1,0 +1,43 @@
+{
+ "artist": "CHINKZ",
+ "line": "UK / Melodic rap",
+ "tagline": "",
+ "style": "bold",
+ "colors": {
+  "bg": "#0e0d10",
+  "ink": "#f1e9ec",
+  "accent": "#ff6a2b"
+ },
+ "photos": [
+  "epk/img/f2d44a465c-0.jpg",
+  "epk/img/f2d44a465c-1.jpg",
+  "epk/img/f2d44a465c-2.jpg"
+ ],
+ "pos": [
+  "50% 42%",
+  "50% 50%",
+  "50% 40%"
+ ],
+ "credit": "",
+ "bio": "CHINKZ is a UK artist blending melodic rap with honest storytelling, creating music that explores ambition, relationships, loyalty and the emotional cost of chasing success.\n\nRooted in real experiences rather than personas, his records combine reflective lyricism with understated melodies, turning late-night thoughts into songs that stay with listeners long after they end.",
+ "release": {
+  "title": "Hard To Understand",
+  "date": "Out Friday 18 December 2026",
+  "label": "via DistroKid",
+  "url": "",
+  "art": "",
+  "about": ""
+ },
+ "quote": {},
+ "highlights": {},
+ "stats": [],
+ "press": [],
+ "links": [
+  {
+   "label": "Instagram @chinkzofficial",
+   "url": "https://instagram.com/chinkzofficial"
+  }
+ ],
+ "contact": {},
+ "credit_tab": true
+}

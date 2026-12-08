@@ -124,7 +124,7 @@ nav{{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.5pt}}
 .tabc{{font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}}
 .credit{{font-size:7.5pt;color:var(--dim);position:relative;z-index:2}}
 .mini{{display:flex;justify-content:space-between;align-items:baseline;padding:11mm 0 6mm;border-bottom:1px solid var(--line);margin-bottom:6mm}}.mini b{{font-size:22pt}}.mini span{{color:var(--dim);font-weight:600}}
-.gal{{display:grid;gap:3mm;height:150mm;margin-bottom:7mm}}.gal div{{background-size:cover;border-radius:1.5mm}}.gal.n1{{grid-template-columns:1fr}}.gal.n2{{grid-template-columns:1fr 1fr}}.gal.n3{{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}}.gal.n3 div:first-child{{grid-row:span 2}}
+.gal{{display:grid;gap:3mm;flex:1;min-height:150mm;margin-bottom:7mm}}.gal div{{background-size:cover;border-radius:1.5mm}}.gal.n1{{grid-template-columns:1fr}}.gal.n2{{grid-template-columns:1fr 1fr}}.gal.n3{{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}}.gal.n3 div:first-child{{grid-row:span 2}}
 .stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(35mm,1fr));gap:5mm;margin-bottom:7mm}}.stats b{{display:block;font-size:26pt;color:var(--ac)}}.stats span{{font-size:8.5pt;color:var(--dim)}}
 .press blockquote.sm{{margin-bottom:4mm}}
 '''
@@ -144,6 +144,8 @@ document.fonts.ready.then(function(){
   // body: shrink hero, then text, until page 1 fits
   const cols=document.querySelector('.p1 .cols'); let hh=128, fs=10.5;
   const over=()=>cols.scrollHeight>cols.clientHeight+1;
+  const room=()=>{const t=cols.getBoundingClientRect(); let m=0; cols.querySelectorAll(':scope > * > *').forEach(e=>{m=Math.max(m,e.getBoundingClientRect().bottom-t.top)}); return t.height-m;};
+  while(!over() && room()>40 && hh<182){hh+=4; r.style.setProperty('--hh',hh+'mm'); if(over()){hh-=4; r.style.setProperty('--hh',hh+'mm'); break;}}
   while(over() && hh>96){hh-=4; r.style.setProperty('--hh',hh+'mm');}
   while(over() && fs>8.6){fs-=.2; r.style.setProperty('--fs',fs+'pt');}
   document.body.dataset.fit=over()?'overflow':'ok';
