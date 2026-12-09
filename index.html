@@ -744,11 +744,12 @@ header.site.solid{background:rgba(11,10,9,.9);backdrop-filter:blur(12px);-webkit
 @media(max-width:400px){.logo-txt{font-size:15px}}
 .hero h1.hero-tab{margin:18px 0 26px;line-height:0}
 .hero h1.hero-tab img{width:clamp(250px,40vw,520px);height:auto;filter:drop-shadow(0 14px 36px rgba(0,0,0,.6))}
-#top .hero-links{display:inline-flex;margin:0 0 32px;padding:12px 24px;background:rgba(11,10,9,.62);border:1px solid rgba(237,232,223,.14);border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#top .hero-links a{color:#fff}
-#top .hero-links a:hover,#top .hero-links a:focus-visible{color:#fff}
-#top .hero-links a+a::before{content:'|';color:rgba(255,255,255,.4)}
-@media(max-width:600px){#top .hero-links{padding:10px 14px;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(11.5px,3.4vw,14px)}#top .hero-links a+a::before{margin:0 8px}}
+.hero-card{display:inline-flex;flex-direction:column;align-items:stretch;gap:16px;padding:16px;background:rgba(11,10,9,.62);border:1px solid rgba(237,232,223,.14);border-radius:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#top .hero-card .hero-links{display:flex;justify-content:center;flex-wrap:nowrap;white-space:nowrap;margin:4px 8px 0;color:#fff}
+#top .hero-card .hero-links span+span::before{content:'|';color:rgba(255,255,255,.4);font-weight:400;margin:0 14px}
+#top .hero-card .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#top .hero-card .cta-row .btn{width:auto;justify-content:center;text-align:center}
+@media(max-width:600px){.hero-card{display:flex;padding:14px;border-radius:20px}#top .hero-card .hero-links{font-size:clamp(11.5px,3.4vw,14px);margin:4px 0 0}#top .hero-card .hero-links span+span::before{margin:0 8px}#top .hero-card .cta-row{grid-template-columns:1fr 1fr;gap:8px}#top .hero-card .cta-row .btn{padding:14px 8px;font-size:12px;letter-spacing:.1em;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -802,8 +803,8 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
 <span class="eyebrow">A music network · In studio &amp; online</span>
 <h1 class="hero-tab"><img src="assets/tab-logo.svg" alt="The Audio Box" width="600" height="160"></h1>
-<nav class="hero-links" aria-label="Explore"><a href="#blog">Weekly Blog</a><a href="#services">Studio &amp; Mixing</a><a href="#spotlights">Artist Spotlights</a><a href="/press/" data-presslink hidden>TAB Press</a><a href="#work" data-worklink hidden>Our Work</a></nav>
-<div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div>
+<div class="hero-card"><p class="hero-links"><span>Weekly Blog</span><span>Studio &amp; Mixing</span><span>Artist Spotlights</span></p>
+<div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div></div>
 </div>
 </div></section>
 
