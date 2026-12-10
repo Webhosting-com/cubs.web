@@ -798,9 +798,25 @@ header.site.solid{background:rgba(11,10,9,.9);backdrop-filter:blur(12px);-webkit
 .studio-logos{margin-top:16px}.sl{padding:16px 14px}
 .tile.wide{grid-column:span 2;min-height:120px}
 .tile-price small{margin-left:2px}
+/* Spotlight photos colour on hover, no names; ambient orange glow behind the whole site (Dec 2026) */
+.spot-faces b{display:none}
+.spot-faces img,.sp-ph img,.sm-photos img{transition:filter .5s,transform .5s}
+.spot-faces span:hover img,.sp-item:hover .sp-ph img,.sp-ph:hover img,.sm-photos img:hover{filter:none}
+html{background:var(--bg)}
+body{background:transparent}
+.glow-sec{background:transparent}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;display:block;will-change:transform}
+.ambient .a1{width:80vmax;height:80vmax;left:45%;top:-30%;background:radial-gradient(circle,rgba(240,74,18,.16),rgba(240,74,18,0) 62%);animation:amb1 38s ease-in-out infinite alternate}
+.ambient .a2{width:70vmax;height:70vmax;left:-30%;top:40%;background:radial-gradient(circle,rgba(255,120,50,.11),rgba(255,120,50,0) 62%);animation:amb2 46s ease-in-out infinite alternate}
+.ambient .a3{width:60vmax;height:60vmax;left:30%;top:70%;background:radial-gradient(circle,rgba(18,46,52,.35),rgba(18,46,52,0) 64%);animation:amb1 52s ease-in-out infinite alternate-reverse}
+@keyframes amb1{from{transform:translate(0,0) scale(1)}to{transform:translate(-18vw,22vh) scale(1.15)}}
+@keyframes amb2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(22vw,-28vh) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.ambient i{animation:none}}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="entry" id="entry" role="dialog" aria-modal="true" aria-label="Join The Audio Box">
 <div class="glow" aria-hidden="true"><i class="cool"></i><i class="fill"></i><i class="ring"></i></div><div class="grain" aria-hidden="true"></div>
 <button type="button" class="entry-x" id="entryX" aria-label="Close">×</button>
