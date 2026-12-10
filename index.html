@@ -1188,6 +1188,18 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
   d.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
 })();
 
+// ---------- land at the top: section links don't stick in the address bar ----------
+(function(){
+ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+ const main=document.getElementById('top'),clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+ const KEEP=['packages','services','spotlight','spotlights-feature','subscribe','join'];
+ const h=location.hash.slice(1),el=h&&document.getElementById(h);
+ if(el&&main&&main.contains(el)){if(KEEP.includes(h)){const go=()=>setTimeout(()=>{el.scrollIntoView();clean()},50);document.readyState==='complete'?go():addEventListener('load',go)}else{clean();scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}}
+ else if(!h){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}
+ document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-join'))return;
+  const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(!t||!main||main.hidden||!main.contains(t))return;
+  e.preventDefault();t.scrollIntoView({behavior:'smooth'});if(location.hash)clean();});
+})();
 // ---------- latest blog pop-up: once per post, after 10 seconds on the home page ----------
 (function(){
  const box=document.getElementById('blogPop'),P=(typeof POSTS!=='undefined'&&POSTS[0])||null;if(!box||!P)return;
