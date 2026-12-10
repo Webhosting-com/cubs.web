@@ -213,7 +213,7 @@ Studio time goes fast. A little preparation means more of it is spent creating.
 - You'll get your recorded files, labelled and ready to mix.
 - Book your mix and master, or the next session, straight away while the song is fresh.
 
-> Recording regularly? Artist development gives you 6 hours of studio time, a mix & master, 5 press photos and cover art every month for £399.
+> Recording regularly? Artist development gives you 6 hours of studio time, a mix & master, 5 press photos, cover art and an EPK every month for £399.
 '''),
 
 dict(slug='preparing-your-mix-for-mastering', title='Preparing your mix for mastering', cat='Mastering', mins=4,
