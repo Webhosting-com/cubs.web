@@ -813,6 +813,24 @@ body{background:transparent}
 @keyframes amb1{from{transform:translate(0,0) scale(1)}to{transform:translate(-18vw,22vh) scale(1.15)}}
 @keyframes amb2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(22vw,-28vh) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.ambient i{animation:none}}
+.pkgs{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+.pkgs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.pkgs-head h3{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;text-transform:none;font-size:clamp(26px,3.6vw,42px);line-height:1.05;margin:10px 0 0}.pkgs-head h3 span{color:var(--accent)}
+.pkgs-head p{color:var(--muted);max-width:420px;margin:0;font-size:15px}
+.pkg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.pkg{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px}
+.pkg.feat{border-color:var(--accent);background:linear-gradient(140deg,rgba(240,74,18,.18),rgba(20,18,16,.6) 55%),var(--panel)}
+.pkg h3{font-family:'Unbounded',system-ui,sans-serif;font-weight:600;font-size:18px;text-transform:none;letter-spacing:-.01em;margin:0}
+.pkg-t{color:var(--muted);font-size:13.5px;line-height:1.45;margin:6px 0 14px;min-height:40px}
+.pkg-price{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.pkg-price b{font-family:'Unbounded',system-ui,sans-serif;font-size:28px;color:var(--accent);line-height:1}
+.pkg-save{background:var(--ink);color:#0B0A09;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pkg ul{list-style:none;margin:0 0 18px;padding:0;flex:1}
+.pkg li{position:relative;padding:5px 0 5px 20px;font-size:14px;line-height:1.4;color:#e4dfd6}
+.pkg li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:4px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.pkg .btn{width:100%;justify-content:center;text-align:center}
+@media(max-width:1000px){.pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pkg-grid{grid-template-columns:1fr}.pkg-t{min-height:0}.pkgs{margin-top:40px;padding-top:32px}}
 </style>
 </head>
 <body>
@@ -889,6 +907,13 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <button type="button" class="tile mini wide" data-open-sheet="terms"><h3>How booking works</h3><p>Quote, 50% deposit, booked in. Plus our booking terms.</p><span class="tile-foot"><span class="tile-price">3 simple steps</span><span class="tile-go">Read <i>&rarr;</i></span></span></button>
 <a class="tile mini alt wide" href="#" data-wa="ask" target="_blank" rel="noopener"><h3>Something else?</h3><p>If it's creative and music-related, ask us.</p><span class="tile-foot"><span class="tile-price">WhatsApp us</span><span class="tile-go">Message <i>&rarr;</i></span></span></a>
 </div>
+<div class="pkgs" id="packages"><div class="pkgs-head"><div><span class="eyebrow">Packages</span><h3>Your release, <span>handled.</span></h3></div><p>Studio, mix, photos, video and artwork from one network, for less than booking each part. We run the whole project for you. Artwork &amp; graphics by TAB in every package.</p></div>
+<div class="pkg-grid">
+<article class="pkg"><h3>Session + Shoot</h3><p class="pkg-t">Get it recorded and get the shots to go with it.</p><div class="pkg-price"><b>£225</b><span class="pkg-save">Save £65</span></div><ul><li>3 hours in the studio with a TAB engineer</li><li>5 edited press photos</li><li>Cover art designed by TAB</li></ul><a class="btn ghost svc-wa" href="#" data-wa="pkg-session" target="_blank" rel="noopener">Book this package</a></article>
+<article class="pkg"><h3>Single Release</h3><p class="pkg-t">Everything you need to put one song out properly.</p><div class="pkg-price"><b>£399</b><span class="pkg-save">Save £71</span></div><ul><li>3 hours in the studio</li><li>Mix &amp; master</li><li>5 edited press photos</li><li>Cover art designed by TAB</li><li>EPK (electronic press kit)</li></ul><a class="btn ghost svc-wa" href="#" data-wa="pkg-single" target="_blank" rel="noopener">Book this package</a></article>
+<article class="pkg"><h3>Release + Visuals</h3><p class="pkg-t">Your single, plus content to push it.</p><div class="pkg-price"><b>£799</b><span class="pkg-save">Save £106</span></div><ul><li>6 hours in the studio</li><li>Premium mix &amp; master</li><li>5 edited press photos</li><li>4 promo reels</li><li>Cover art designed by TAB</li><li>EPK</li><li>TAB Press write-up</li></ul><a class="btn ghost svc-wa" href="#" data-wa="pkg-visuals" target="_blank" rel="noopener">Book this package</a></article>
+<article class="pkg feat"><span class="tile-pop">The full rollout</span><h3>Full Launch</h3><p class="pkg-t">The full rollout, handled by one team.</p><div class="pkg-price"><b>£2,399</b><span class="pkg-save">Save £151</span></div><ul><li>6 hours in the studio</li><li>Premium mix &amp; master</li><li>5 edited press photos</li><li>Music video</li><li>6 promo reels</li><li>Cover art designed by TAB</li><li>EPK + TAB Press write-up</li><li>1 month social media &amp; creative direction</li></ul><a class="btn svc-wa" href="#" data-wa="pkg-launch" target="_blank" rel="noopener">Book this package</a></article>
+</div></div>
 </div></section>
 <div id="sheetSrc" hidden>
 <div class="sheet-src" data-sheet-id="dev"><article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
@@ -1188,7 +1213,11 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
     video: "I'd like a quote for a videographer. What it's for (music video, visualiser, content): \nDate: \nWhere: ",
     epk: "I'd like an EPK (£50). My artist name: \nThe release it's for: ",
     social: "I'd like a quote for social media management. My socials: \nWhat I need help with: ",
-    ask: "I've got a question about: "
+    ask: "I've got a question about: ",
+    "pkg-session": "I'd like to book the Session + Shoot package (£225). The release it's for: \nLink to my music: ",
+    "pkg-single": "I'd like to book the Single Release package (£399). The release it's for: \nLink to my music: ",
+    "pkg-visuals": "I'd like to book the Release + Visuals package (£799). The release it's for: \nLink to my music: ",
+    "pkg-launch": "I'd like to book the Full Launch package (£2,399). The release it's for: \nLink to my music: "
   };
   document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(hi + (MSG[a.dataset.wa] || '') + tabRef(a.dataset.wa)));
   const f = document.getElementById('studioForm'); if (!f) return;
