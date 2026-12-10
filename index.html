@@ -750,6 +750,52 @@ header.site.solid{background:rgba(11,10,9,.9);backdrop-filter:blur(12px);-webkit
 #top .hero-card .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 #top .hero-card .cta-row .btn{width:auto;justify-content:center;text-align:center}
 @media(max-width:600px){.hero-card{display:flex;padding:14px;border-radius:20px}#top .hero-card .hero-links{font-size:clamp(11.5px,3.4vw,14px);margin:4px 0 0}#top .hero-card .hero-links span+span::before{margin:0 8px}#top .hero-card .cta-row{grid-template-columns:1fr 1fr;gap:8px}#top .hero-card .cta-row .btn{padding:14px 8px;font-size:12px;letter-spacing:.1em;white-space:nowrap}}
+/* Compact services, sheets, guides page, gallery strip (Dec 2026) */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;min-height:168px}
+.tile:hover,.tile:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.tile h3{font-family:'Unbounded',system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;text-transform:none;margin:0;line-height:1.2}
+.tile p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.tile-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;font-size:12.5px}
+.tile-price{color:var(--accent);font-weight:600}.tile-price b{font-family:'Unbounded',system-ui,sans-serif;font-size:15px}.tile-price small{font-size:11px;color:var(--muted);font-weight:600}
+.tile-go{color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;white-space:nowrap}.tile-go i{font-style:normal;color:var(--accent);transition:margin .2s}
+.tile:hover .tile-go{color:var(--ink)}.tile:hover .tile-go i{margin-left:4px}
+.tile.feat,.tile.feat2{grid-column:span 2;min-height:190px;padding:24px;background:linear-gradient(135deg,rgba(240,74,18,.14),rgba(20,18,16,.6) 60%),var(--panel)}
+.tile.feat{border-color:rgba(240,74,18,.55)}
+.tile.feat h3,.tile.feat2 h3{font-size:22px}
+.tile-pop{position:absolute;top:-10px;left:20px;background:var(--accent);color:#0B0A09;border-radius:999px;padding:4px 10px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tile.mini{background:transparent;border-style:dashed}
+.tile.alt{text-decoration:none}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:150px;padding:16px}.tile.feat,.tile.feat2{padding:20px}}
+@media(max-width:460px){.tile h3{font-size:15px}.tile p{font-size:13px}.tile-foot{flex-direction:column;align-items:flex-start;gap:4px}}
+#services .sh p{max-width:420px}
+.sheet{position:fixed;inset:0;z-index:200;background:rgba(5,5,4,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;animation:shIn .2s ease}
+.sheet[hidden]{display:none}
+@keyframes shIn{from{opacity:0}to{opacity:1}}
+.sheet-card{position:relative;width:min(680px,100%);max-height:min(88vh,900px);overflow:auto;background:#141210;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);outline:none;animation:shUp .25s ease}
+@keyframes shUp{from{transform:translateY(14px)}to{transform:none}}
+.sheet-x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#1d1a17;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:3}
+.sheet-x:hover{border-color:var(--accent)}
+.sheet-body .svc-card{background:none;border:0;box-shadow:none;margin:0;padding:30px 30px 32px;border-radius:0}
+.sheet-body .svc-card::before,.sheet-body .svc-pop{display:none}
+.sheet-body .svc-card.svc-dev,.sheet-body .svc-card.svc-book{border:0!important;box-shadow:none;background:none;margin:0}
+.sheet-body .svc-top{padding-right:40px}
+.sheet-body .how{margin:16px 0 8px;grid-template-columns:1fr}
+.sheet-body .terms{margin:24px 0 0;padding:0;border:0;background:none}
+.sheet-body .terms-h{margin-top:0}
+@media(max-width:600px){.sheet{padding:0;align-items:flex-end}.sheet-card{width:100%;max-height:92vh;border-radius:22px 22px 0 0}.sheet-body .svc-card{padding:24px 20px 28px}}
+.guides-teaser{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;transition:border-color .2s}
+.guides-teaser:hover{border-color:var(--accent)}
+.guides-teaser>span{display:flex;flex-direction:column;gap:4px}
+.guides-teaser b{font-family:'Unbounded',system-ui,sans-serif;font-size:19px;font-weight:600}
+.guides-teaser small{color:var(--muted);font-size:14px}
+.guides-teaser em{font-style:normal;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.guides-teaser em i{font-style:normal;color:var(--accent)}
+.guidespage .guides{margin-top:24px;padding-top:0;border-top:0}
+.guidespage{padding-top:20px}
+.gal.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal.strip::-webkit-scrollbar{display:none}
+.gal.strip .frame{flex:none;width:clamp(170px,19vw,250px);aspect-ratio:4/5;scroll-snap-align:start}
+.studio-logos{margin-top:16px}.sl{padding:16px 14px}
 </style>
 </head>
 <body>
@@ -803,23 +849,35 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
 <span class="eyebrow">A music network · In studio &amp; online</span>
 <h1 class="hero-tab"><img src="assets/tab-logo.svg" alt="The Audio Box" width="600" height="160"></h1>
-<div class="hero-card"><div class="cta-row"><a class="btn" href="#services">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div></div>
+<div class="hero-card"><div class="cta-row"><a class="btn" href="#services" data-open-sheet="studio">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div></div>
 </div>
 </div></section>
 
-<div class="marquee" aria-hidden="true"><div><span>Studio sessions</span><span>Mixing &amp; mastering</span><span>Weekly blog</span><span>Production</span><span>Photo &amp; video</span><span>Artist spotlights</span><span>Social media</span><span>Studio lessons</span><span>Artist development</span><span>Studio sessions</span><span>Mixing &amp; mastering</span><span>Weekly blog</span><span>Production</span><span>Photo &amp; video</span><span>Artist spotlights</span><span>Social media</span><span>Studio lessons</span><span>Artist development</span></div></div>
+
 
 <section class="s" id="services"><div class="wrap">
-<div class="sh"><h2>Services</h2><p>Every service runs through the TAB network, so any enquiry is welcome. Tell us what you need on WhatsApp and we'll come back with a quote. Recording every month? <a href="#artistDev" class="svc-jump">Artist development</a> is our best-value package, with limited availability.</p></div>
-<ol class="how" aria-label="How booking works"><li><b>01</b><span><strong>Tell us what you need</strong>Message us on WhatsApp with the service, your music and your dates.</span></li><li><b>02</b><span><strong>We send a quote</strong>We match you with the right person in the network and confirm the price and times.</span></li><li><b>03</b><span><strong>Book in</strong>A 50% deposit by payment link confirms your booking.</span></li></ol>
-<div class="svc-grid">
-<article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
+<div class="sh"><h2>Services</h2><p>Everything runs through the TAB network. Pick a service for the details, then message us for a quote.</p></div>
+<div class="tiles">
+<button type="button" class="tile feat" data-open-sheet="dev"><span class="tile-pop">Best value</span><h3>Artist development</h3><p>Studio time, a finished track and press photos, every month.</p><span class="tile-foot"><span class="tile-price"><b>£300<small>/month</small></b> · 3-month minimum</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile feat2" data-open-sheet="studio"><h3>Studio session</h3><p>Record with a TAB engineer in a treated studio.</p><span class="tile-foot"><span class="tile-price"><b><small>from </small>£30<small>/hour</small></b></span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="mix"><h3>Mixing</h3><p>Every part sitting where it should.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="mixmaster"><h3>Mix &amp; master</h3><p>From stems to a release-ready track.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="master"><h3>Mastering</h3><p>The final polish before release.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="prod"><h3>Production</h3><p>Beats and full productions built around your sound.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="photo"><h3>Photo &amp; video</h3><p>Cover art, press shots and music videos.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile " data-open-sheet="social"><h3>Social media</h3><p>Content planned and posted around your releases.</p><span class="tile-foot"><span class="tile-price">Quote on enquiry</span><span class="tile-go">Details <i>&rarr;</i></span></span></button>
+<button type="button" class="tile mini" data-open-sheet="terms"><h3>How booking works</h3><p>Quote, 50% deposit, booked in. Plus our booking terms.</p><span class="tile-foot"><span class="tile-price">3 simple steps</span><span class="tile-go">Read <i>&rarr;</i></span></span></button>
+<a class="tile mini alt" href="#" data-wa="ask" target="_blank" rel="noopener"><h3>Something else?</h3><p>If it's creative and music-related, ask us.</p><span class="tile-foot"><span class="tile-price">WhatsApp us</span><span class="tile-go">Message <i>&rarr;</i></span></span></a>
+</div>
+</div></section>
+<div id="sheetSrc" hidden>
+<div class="sheet-src" data-sheet-id="dev"><article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
 <div class="svc-top"><div><span class="svc-tag">Monthly package · <span style="white-space:nowrap">3-month minimum</span></span><h3>Artist development</h3></div><b>£300<small>/month</small></b></div>
 <p>For artists ready to put in consistent work. Every month you get studio time, a finished track and press photos to show it off, with the TAB team behind you. Places are limited so every artist gets proper attention. When we're full, you can join the waiting list.</p>
 <ul class="svc-list"><li>6 hours of studio time</li><li>1 mix &amp; master</li><li>5 edited press photos</li><li>Limited availability</li></ul>
 <a class="btn svc-wa svc-big" href="#" data-wa="dev" target="_blank" rel="noopener">Apply for a place</a>
-</article>
-<article class="svc-card svc-book" id="studioBook">
+</article></div>
+<div class="sheet-src" data-sheet-id="studio"><article class="svc-card svc-book" id="studioBook">
 <div class="svc-top"><h3>Studio session</h3><b><small>from </small>£30<small>/hour</small></b></div>
 <p>Book a session with an experienced TAB engineer in a professionally treated studio in Gloucestershire, with London sessions on request. We set up and soundcheck before you arrive, so the session is spent creating. You leave with clean, well-recorded files that are ready to mix. Sessions start from £30 an hour with one of our engineers, and the final price depends on the day, time, studio and engineer. Fill this in and we'll confirm your price and times.</p>
 <form class="enq sb-form" id="studioForm" novalidate>
@@ -837,17 +895,20 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <p class="sb-tip">Recording regularly? <a href="#artistDev">Artist development</a> gives you 6 hours of studio time, a mix &amp; master and 5 press photos every month for £300.</p>
 <button class="btn" type="submit">Book on WhatsApp</button>
 </form>
-</article>
-
-
-<article class="svc-card"><div class="svc-top"><h3>Mixing</h3></div><p>Your song mixed so every part sits where it should, from the vocal on top to the low end. We work to your references and your vision to get it feeling right. You get a full-quality mix you can play anywhere.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mix" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Mix &amp; master</h3></div><p>Our full finishing service, taking your stems to a release-ready track. We mix it to sound balanced and powerful, then master it to sit loud and clear next to the music you love on every streaming platform.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mixmaster" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Mastering</h3></div><p>The final polish before release. We bring your finished mix to the right volume, tighten the tone and make sure it translates on phones, car speakers, club systems and headphones. You get a master that's ready to upload.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="master" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Production</h3></div><p>Beats and full productions built around your sound, not a template. Bring an idea, a voice note or a reference and we'll build it with you in the room or remotely. You keep the creative control, and we'll agree clear terms before we start.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="prod" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Photo &amp; video</h3></div><p>Shoots, visuals and behind-the-scenes content from photographers and videographers in the TAB network. Whether it's cover art, press shots or a music video, we match you with the right creative and help plan the shoot so it fits your music.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="photo" target="_blank" rel="noopener">Get a quote</a></article><article class="svc-card"><div class="svc-top"><h3>Social media</h3></div><p>Social media management from creatives in the TAB network: planning your content, posting around your releases and building an audience that sticks. Something else in mind? If it's creative and music-related, ask us.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="social" target="_blank" rel="noopener">Get a quote</a></article>
-</div>
-<div class="terms" id="terms"><h3>Booking terms</h3><ul>
+</article></div>
+<div class="sheet-src" data-sheet-id="mix"><article class="svc-card"><div class="svc-top"><h3>Mixing</h3></div><p>Your song mixed so every part sits where it should, from the vocal on top to the low end. We work to your references and your vision to get it feeling right. You get a full-quality mix you can play anywhere.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mix" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="mixmaster"><article class="svc-card"><div class="svc-top"><h3>Mix &amp; master</h3></div><p>Our full finishing service, taking your stems to a release-ready track. We mix it to sound balanced and powerful, then master it to sit loud and clear next to the music you love on every streaming platform.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="mixmaster" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="master"><article class="svc-card"><div class="svc-top"><h3>Mastering</h3></div><p>The final polish before release. We bring your finished mix to the right volume, tighten the tone and make sure it translates on phones, car speakers, club systems and headphones. You get a master that's ready to upload.</p><p class="svc-note">Quote on enquiry · 1 round of changes included</p><a class="btn ghost svc-wa" href="#" data-wa="master" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="prod"><article class="svc-card"><div class="svc-top"><h3>Production</h3></div><p>Beats and full productions built around your sound, not a template. Bring an idea, a voice note or a reference and we'll build it with you in the room or remotely. You keep the creative control, and we'll agree clear terms before we start.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="prod" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="photo"><article class="svc-card"><div class="svc-top"><h3>Photo &amp; video</h3></div><p>Shoots, visuals and behind-the-scenes content from photographers and videographers in the TAB network. Whether it's cover art, press shots or a music video, we match you with the right creative and help plan the shoot so it fits your music.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="photo" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="social"><article class="svc-card"><div class="svc-top"><h3>Social media</h3></div><p>Social media management from creatives in the TAB network: planning your content, posting around your releases and building an audience that sticks. Something else in mind? If it's creative and music-related, ask us.</p><p class="svc-note">Quote on enquiry</p><a class="btn ghost svc-wa" href="#" data-wa="social" target="_blank" rel="noopener">Get a quote</a></article></div>
+<div class="sheet-src" data-sheet-id="terms"><div class="svc-card"><span class="svc-tag">Booking</span><h3>How booking works</h3><ol class="how" aria-label="How booking works"><li><b>01</b><span><strong>Tell us what you need</strong>Message us on WhatsApp with the service, your music and your dates.</span></li><li><b>02</b><span><strong>We send a quote</strong>We match you with the right person in the network and confirm the price and times.</span></li><li><b>03</b><span><strong>Book in</strong>A 50% deposit by payment link confirms your booking.</span></li></ol><div class="terms" id="terms"><h3 class="terms-h">Booking terms</h3><ul>
 <li><b>Deposit:</b> a 50% deposit, paid by the payment link we send you, confirms your booking. The rest is due on the day or before files are delivered.</li>
 <li><b>Moving or cancelling:</b> give us at least 48 hours' notice and we'll move your booking or refund the deposit. With less notice, the deposit is kept.</li>
 <li><b>Artist development:</b> £300 a month on a 3-month minimum, paid monthly in advance. Unused studio time doesn't roll over to the next month. Availability is limited. When it's full, you can join the waiting list and we'll message you when a place opens.</li>
-</ul></div>
-</div></section>
+</ul></div></div></div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1"><button type="button" class="sheet-x" data-sheet-close aria-label="Close">&times;</button><div class="sheet-body"></div></div></div>
 <section class="s" id="hear" hidden><div class="wrap">
 <div class="sh"><h2>Hear the difference</h2><p>Real tracks we've mixed. Press play, then switch between before and after.</p></div>
 <div class="demo-grid" id="demoList"></div>
@@ -862,11 +923,7 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <div class="posts" id="postList"></div>
 <div class="cta-row blog-more"><a class="btn ghost" data-news-home href="#" target="_blank" rel="noopener">All posts</a><a class="btn" href="#join" data-join>Get it every Friday</a></div>
 </div></div>
-<div class="guides" id="guides"><!--GUIDES-->
-<div class="guides-head"><div><span class="eyebrow">Free from TAB</span><h3 class="guides-title">Guidance sheets</h3><p>Step-by-step guidance on sending stems, bouncing files, using plug-ins and more. Free for TAB mailing list members. Join once to unlock every sheet.</p></div></div>
-<div class="guide-filters" role="group" aria-label="Filter guides"><button type="button" class="gf on" data-f="all">All</button><button type="button" class="gf" data-f="Mixing">Mixing</button><button type="button" class="gf" data-f="Production">Production</button><button type="button" class="gf" data-f="Recording">Recording</button><button type="button" class="gf" data-f="Sessions">Sessions</button><button type="button" class="gf" data-f="Mastering">Mastering</button><button type="button" class="gf" data-f="Workflow">Workflow</button><button type="button" class="gf" data-f="Release">Release</button></div>
-<div class="guide-grid"><a class="guide" href="guides/how-to-send-stems.html" data-cat="Mixing"><span class="g-cat">Mixing · 4 min</span><h3>How to send stems</h3><p>Exactly what to export and how to package it so your mix starts right first time.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/bouncing-and-export-settings.html" data-cat="Mixing"><span class="g-cat">Mixing · 4 min</span><h3>Bouncing &amp; export settings</h3><p>The right sample rate, bit depth and file type for every stage, from demo to master.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/exporting-stems-in-your-daw.html" data-cat="Mixing"><span class="g-cat">Mixing · 5 min</span><h3>Exporting stems in your DAW</h3><p>Step-by-step stem exports in Logic Pro, FL Studio, Ableton Live and Pro Tools.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/using-plug-ins-the-right-way.html" data-cat="Production"><span class="g-cat">Production · 5 min</span><h3>Using plug-ins the right way</h3><p>Inserts vs sends, the order of your chain and how to avoid the mistakes that wreck a mix.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/gain-staging-basics.html" data-cat="Recording"><span class="g-cat">Recording · 4 min</span><h3>Gain staging basics</h3><p>Keep your levels healthy from the mic to the master so nothing clips and plug-ins behave.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/recording-vocals-at-home.html" data-cat="Recording"><span class="g-cat">Recording · 5 min</span><h3>Recording vocals at home</h3><p>Get clean, usable vocal takes from a bedroom setup before your mix session.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/before-your-studio-session.html" data-cat="Sessions"><span class="g-cat">Sessions · 3 min</span><h3>Before your studio session</h3><p>What to bring, how to prepare and what happens on the day, so you get the most from your time.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/preparing-your-mix-for-mastering.html" data-cat="Mastering"><span class="g-cat">Mastering · 4 min</span><h3>Preparing your mix for mastering</h3><p>How to bounce a mix that gives the mastering engineer room to make it shine.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/loudness-for-streaming.html" data-cat="Mastering"><span class="g-cat">Mastering · 3 min</span><h3>Loudness for streaming</h3><p>LUFS, true peak and why louder isn&#x27;t always better on Spotify, Apple Music and YouTube.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/naming-and-organising-files.html" data-cat="Workflow"><span class="g-cat">Workflow · 3 min</span><h3>Naming &amp; organising files</h3><p>A simple folder and file system that saves you hours and keeps every version safe.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/using-reference-tracks.html" data-cat="Mixing"><span class="g-cat">Mixing · 3 min</span><h3>Using reference tracks</h3><p>How to pick references that get you the sound you&#x27;re hearing in your head.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/release-checklist.html" data-cat="Release"><span class="g-cat">Release · 4 min</span><h3>Release checklist</h3><p>Everything to have ready before you upload, from metadata to pitching for playlists.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/mix-feedback-and-revisions.html" data-cat="Mixing"><span class="g-cat">Mixing · 3 min</span><h3>Giving mix feedback</h3><p>How to give notes that get you the changes you want, using your included round wisely.</p><span class="g-go">Members · read the sheet →</span></a></div>
-<!--/GUIDES--></div>
+<a class="guides-teaser" href="#guides"><span><span class="eyebrow">Free from TAB</span><b>Guidance sheets</b><small>Step-by-step sheets on stems, bouncing, plug-ins and more.</small></span><em>Browse <i>&rarr;</i></em></a>
 </div></section>
 
 <section class="s glow-sec" id="spotlight"><div class="glow" aria-hidden="true"><i class="cool"></i><i class="fill"></i><i class="ring"></i></div><div class="grain" aria-hidden="true"></div><div class="wrap">
@@ -876,7 +933,7 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 
 <section class="s" id="gallery"><div class="wrap">
 <div class="sh"><h2>In the room</h2></div>
-<div class="gal grid" id="galPan">
+<div class="gal pan strip" id="galPan">
 <figure class="frame"><img src="studios/tab-1.jpg" alt="TAB Recording Studios, Cheltenham" loading="lazy" decoding="async"><figcaption><b>TAB Recording Studios</b><span>Cheltenham</span></figcaption></figure><figure class="frame"><img src="studios/s250-1.jpg" alt="Studio 250, Forest of Dean" loading="lazy" decoding="async"><figcaption><b>Studio 250</b><span>Forest of Dean</span></figcaption></figure><figure class="frame"><img src="studios/tmw-1.jpg" alt="The Music Works, Gloucester" loading="lazy" decoding="async"><figcaption><b>The Music Works</b><span>Gloucester</span></figcaption></figure><figure class="frame"><img src="studios/lccm-1.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/tab-2.jpg" alt="TAB Recording Studios, Cheltenham" loading="lazy" decoding="async"><figcaption><b>TAB Recording Studios</b><span>Cheltenham</span></figcaption></figure><figure class="frame"><img src="studios/s250-2.jpg" alt="Studio 250, Forest of Dean" loading="lazy" decoding="async"><figcaption><b>Studio 250</b><span>Forest of Dean</span></figcaption></figure><figure class="frame"><img src="studios/tmw-2.jpg" alt="The Music Works, Gloucester" loading="lazy" decoding="async"><figcaption><b>The Music Works</b><span>Gloucester</span></figcaption></figure><figure class="frame"><img src="studios/lccm-2.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/tab-3.jpg" alt="TAB Recording Studios, Cheltenham" loading="lazy" decoding="async"><figcaption><b>TAB Recording Studios</b><span>Cheltenham</span></figcaption></figure><figure class="frame"><img src="studios/s250-3.jpg" alt="Studio 250, Forest of Dean" loading="lazy" decoding="async"><figcaption><b>Studio 250</b><span>Forest of Dean</span></figcaption></figure><figure class="frame"><img src="studios/tmw-3.jpg" alt="The Music Works, Gloucester" loading="lazy" decoding="async"><figcaption><b>The Music Works</b><span>Gloucester</span></figcaption></figure><figure class="frame"><img src="studios/lccm-3.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/tab-4.jpg" alt="TAB Recording Studios, Cheltenham" loading="lazy" decoding="async"><figcaption><b>TAB Recording Studios</b><span>Cheltenham</span></figcaption></figure><figure class="frame"><img src="studios/lccm-4.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/tab-5.jpg" alt="TAB Recording Studios, Cheltenham" loading="lazy" decoding="async"><figcaption><b>TAB Recording Studios</b><span>Cheltenham</span></figcaption></figure><figure class="frame"><img src="studios/lccm-5.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/lccm-6.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/lccm-7.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/lccm-8.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure><figure class="frame"><img src="studios/lccm-9.jpg" alt="LCCM Studio 1, South London" loading="lazy" decoding="async"><figcaption><b>LCCM Studio 1</b><span>Where we study · South London</span></figcaption></figure>
 </div>
 <div class="studio-logos" aria-label="Studios we work in">
@@ -938,6 +995,13 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 </div></section>
 </main></div>
 <div class="spot-modal" id="spotModal" hidden role="dialog" aria-modal="true" aria-labelledby="smName"><div class="sm-back" data-smclose></div><article class="sm-card" tabindex="-1"><button type="button" class="sm-x" data-smclose aria-label="Close">×</button><div id="smBody"></div></article></div>
+<div id="guidesView" hidden><main class="guidespage"><section class="s"><div class="wrap"><a class="backlink" href="#">&larr; Back to home</a>
+<div class="guides" id="guidesList"><!--GUIDES-->
+<div class="guides-head"><div><span class="eyebrow">Free from TAB</span><h3 class="guides-title">Guidance sheets</h3><p>Step-by-step guidance on sending stems, bouncing files, using plug-ins and more. Free for TAB mailing list members. Join once to unlock every sheet.</p></div></div>
+<div class="guide-filters" role="group" aria-label="Filter guides"><button type="button" class="gf on" data-f="all">All</button><button type="button" class="gf" data-f="Mixing">Mixing</button><button type="button" class="gf" data-f="Production">Production</button><button type="button" class="gf" data-f="Recording">Recording</button><button type="button" class="gf" data-f="Sessions">Sessions</button><button type="button" class="gf" data-f="Mastering">Mastering</button><button type="button" class="gf" data-f="Workflow">Workflow</button><button type="button" class="gf" data-f="Release">Release</button></div>
+<div class="guide-grid"><a class="guide" href="guides/how-to-send-stems.html" data-cat="Mixing"><span class="g-cat">Mixing · 4 min</span><h3>How to send stems</h3><p>Exactly what to export and how to package it so your mix starts right first time.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/bouncing-and-export-settings.html" data-cat="Mixing"><span class="g-cat">Mixing · 4 min</span><h3>Bouncing &amp; export settings</h3><p>The right sample rate, bit depth and file type for every stage, from demo to master.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/exporting-stems-in-your-daw.html" data-cat="Mixing"><span class="g-cat">Mixing · 5 min</span><h3>Exporting stems in your DAW</h3><p>Step-by-step stem exports in Logic Pro, FL Studio, Ableton Live and Pro Tools.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/using-plug-ins-the-right-way.html" data-cat="Production"><span class="g-cat">Production · 5 min</span><h3>Using plug-ins the right way</h3><p>Inserts vs sends, the order of your chain and how to avoid the mistakes that wreck a mix.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/gain-staging-basics.html" data-cat="Recording"><span class="g-cat">Recording · 4 min</span><h3>Gain staging basics</h3><p>Keep your levels healthy from the mic to the master so nothing clips and plug-ins behave.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/recording-vocals-at-home.html" data-cat="Recording"><span class="g-cat">Recording · 5 min</span><h3>Recording vocals at home</h3><p>Get clean, usable vocal takes from a bedroom setup before your mix session.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/before-your-studio-session.html" data-cat="Sessions"><span class="g-cat">Sessions · 3 min</span><h3>Before your studio session</h3><p>What to bring, how to prepare and what happens on the day, so you get the most from your time.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/preparing-your-mix-for-mastering.html" data-cat="Mastering"><span class="g-cat">Mastering · 4 min</span><h3>Preparing your mix for mastering</h3><p>How to bounce a mix that gives the mastering engineer room to make it shine.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/loudness-for-streaming.html" data-cat="Mastering"><span class="g-cat">Mastering · 3 min</span><h3>Loudness for streaming</h3><p>LUFS, true peak and why louder isn&#x27;t always better on Spotify, Apple Music and YouTube.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/naming-and-organising-files.html" data-cat="Workflow"><span class="g-cat">Workflow · 3 min</span><h3>Naming &amp; organising files</h3><p>A simple folder and file system that saves you hours and keeps every version safe.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/using-reference-tracks.html" data-cat="Mixing"><span class="g-cat">Mixing · 3 min</span><h3>Using reference tracks</h3><p>How to pick references that get you the sound you&#x27;re hearing in your head.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/release-checklist.html" data-cat="Release"><span class="g-cat">Release · 4 min</span><h3>Release checklist</h3><p>Everything to have ready before you upload, from metadata to pitching for playlists.</p><span class="g-go">Members · read the sheet →</span></a><a class="guide" href="guides/mix-feedback-and-revisions.html" data-cat="Mixing"><span class="g-cat">Mixing · 3 min</span><h3>Giving mix feedback</h3><p>How to give notes that get you the changes you want, using your included round wisely.</p><span class="g-go">Members · read the sheet →</span></a></div>
+<!--/GUIDES--></div>
+</div></section></main></div>
 <div id="privacyView" hidden><main class="privacypage"><section class="s"><div class="wrap"><a class="backlink" href="#">← Back to home</a>
 <div class="sh"><h2>Privacy</h2><p>How we handle the details you give us.</p></div>
 <div class="legal">
@@ -1072,6 +1136,22 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
   d.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
 })();
 
+// ---------- service sheets (pop-ups) ----------
+(function(){
+ const sh=document.getElementById('sheet'),src=document.getElementById('sheetSrc');if(!sh||!src)return;
+ const card=sh.querySelector('.sheet-card'),body=sh.querySelector('.sheet-body');let cur=null,back=null;
+ const MAP={'#artistDev':'dev','#terms':'terms','#studioBook':'studio'};
+ function park(){if(cur){src.appendChild(cur);cur=null}}
+ function open(id){const n=src.querySelector('[data-sheet-id="'+id+'"]');if(!n)return;park();cur=n;body.appendChild(n);if(sh.hidden)back=document.activeElement;sh.hidden=false;document.body.classList.add('sm-lock');card.scrollTop=0;card.focus({preventScroll:true});}
+ function close(){if(sh.hidden)return;sh.hidden=true;park();document.body.classList.remove('sm-lock');if(back&&back.focus)back.focus({preventScroll:true});}
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open-sheet]');if(t){e.preventDefault();open(t.dataset.openSheet);return}
+  const a=e.target.closest('a[href]');if(a&&MAP[a.getAttribute('href')]){e.preventDefault();open(MAP[a.getAttribute('href')]);return}
+  if(!sh.hidden&&(e.target===sh||e.target.closest('[data-sheet-close]')))close();
+ });
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ addEventListener('hashchange',close);
+})();
 // ---------- services -> WhatsApp ----------
 (function () {
   const wa = t => 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(t);
@@ -1083,7 +1163,8 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
     master: "I'd like a quote for mastering. Number of tracks: \nLink to my music: ",
     prod: "I'd like a quote for production. What I'm working on: ",
     photo: "I'd like a quote for a photographer / videographer. What it's for: \nDate: \nWhere: ",
-    social: "I'd like a quote for social media management. My socials: \nWhat I need help with: "
+    social: "I'd like a quote for social media management. My socials: \nWhat I need help with: ",
+    ask: "I've got a question about: "
   };
   document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(hi + (MSG[a.dataset.wa] || '') + tabRef(a.dataset.wa)));
   const f = document.getElementById('studioForm'); if (!f) return;
@@ -1233,12 +1314,13 @@ document.querySelectorAll('.gal.pan').forEach(function (g) {
 });
 </script><script>
 (function(){
- var main=document.getElementById('top'),pv=document.getElementById('aboutView'),rv=document.getElementById('privacyView'),sv=document.getElementById('spotView');
- function show(el){[main,pv,rv,sv].forEach(function(x){x.hidden=(x!==el);});}
+ var main=document.getElementById('top'),pv=document.getElementById('aboutView'),rv=document.getElementById('privacyView'),sv=document.getElementById('spotView'),gv=document.getElementById('guidesView');
+ function show(el){[main,pv,rv,sv,gv].forEach(function(x){x.hidden=(x!==el);});}
  function route(){
-  var h=location.hash,was=!pv.hidden||!rv.hidden||!sv.hidden;
+  var h=location.hash,was=!pv.hidden||!rv.hidden||!sv.hidden||!gv.hidden;
   if((h==='#work'||h==='#about'||h==='#studio')&&window.TAB_WORK_LIVE){show(pv);document.title='Our work | The Audio Box';window.scrollTo(0,0);}
   else if(h==='#spotlights'||h==='#spotlights-feature'){var fresh=sv.hidden;show(sv);document.title='Artist spotlights | The Audio Box';if(h==='#spotlights-feature'){var f=document.getElementById('spotlights-feature');setTimeout(function(){f.scrollIntoView()},fresh?30:0)}else window.scrollTo(0,0);}
+  else if(h==='#guides'){show(gv);document.title='Guidance sheets | The Audio Box';window.scrollTo(0,0);}
   else if(h==='#privacy'){show(rv);document.title='Privacy | The Audio Box';window.scrollTo(0,0);}
   else{show(main);document.title='The Audio Box';if(was){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);}}
  }
