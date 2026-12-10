@@ -831,6 +831,7 @@ body{background:transparent}
 .pkg .btn{width:100%;justify-content:center;text-align:center}
 @media(max-width:1000px){.pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pkg-grid{grid-template-columns:1fr}.pkg-t{min-height:0}.pkgs{margin-top:40px;padding-top:32px}}
+#top .hero-card .cta-row.one{grid-template-columns:1fr;min-width:240px}
 </style>
 </head>
 <body>
@@ -885,7 +886,7 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><img class="hero-logo" src="assets/tab-logo.svg" alt="" aria-hidden="true"><div class="wrap"><div>
 <span class="eyebrow">A music network · In studio &amp; online</span>
 <h1 class="hero-tab"><img src="assets/tab-logo.svg" alt="The Audio Box" width="600" height="160"></h1>
-<div class="hero-card"><div class="cta-row"><a class="btn" href="#services" data-open-sheet="studio">Book</a><a class="btn ghost" href="#blog">Read the blog</a></div></div>
+<div class="hero-card"><div class="cta-row one"><a class="btn" href="#packages">Book</a></div></div>
 </div>
 </div></section>
 
@@ -915,6 +916,10 @@ if(!isM)setTimeout(function(){if(!f.hidden)inp.focus({preventScroll:true})},1200
 <article class="pkg feat"><span class="tile-pop">The full rollout</span><h3>Full Launch</h3><p class="pkg-t">The full rollout, handled by one team.</p><div class="pkg-price"><b>£2,399</b><span class="pkg-save">Save £151</span></div><ul><li>6 hours in the studio</li><li>Premium mix &amp; master</li><li>5 edited press photos</li><li>Music video</li><li>6 promo reels</li><li>Cover art designed by TAB</li><li>EPK + TAB Press write-up</li><li>1 month social media &amp; creative direction</li></ul><a class="btn svc-wa" href="#" data-wa="pkg-launch" target="_blank" rel="noopener">Book this package</a></article>
 </div></div>
 </div></section>
+<div class="popup" id="blogPop" hidden><div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="bpTitle"><button type="button" class="pop-x" data-bpclose aria-label="Close">&times;</button>
+<div class="pop-img"><img src="blog-cubs-desk.jpg" alt="" loading="lazy"></div>
+<div class="pop-body"><span class="eyebrow" id="bpKick">New on the blog</span><h2 id="bpTitle"></h2><p id="bpText"></p>
+<div class="cta-row"><a class="btn" id="bpGo" href="#" target="_blank" rel="noopener">Read the post</a><button type="button" class="pop-later" data-bpclose>Maybe later</button></div><small>New post every Friday</small></div></div></div>
 <div id="sheetSrc" hidden>
 <div class="sheet-src" data-sheet-id="dev"><article class="svc-card svc-dev" id="artistDev"><span class="svc-pop">Best value · Limited availability</span>
 <div class="svc-top"><div><span class="svc-tag">Monthly package · <span style="white-space:nowrap">3-month minimum</span></span><h3>Artist development</h3></div><b>£399<small>/month</small></b></div>
@@ -1183,6 +1188,22 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
   d.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
 })();
 
+// ---------- latest blog pop-up: once per post, after 10 seconds on the home page ----------
+(function(){
+ const box=document.getElementById('blogPop'),P=(typeof POSTS!=='undefined'&&POSTS[0])||null;if(!box||!P)return;
+ const key='tab_blogpop_seen';let seen='';try{seen=localStorage.getItem(key)||''}catch(e){}
+ if(seen===P.url)return;
+ const fmt=d=>{try{return new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}catch(e){return''}};
+ document.getElementById('bpTitle').textContent=P.title;document.getElementById('bpText').textContent=P.excerpt||'';
+ document.getElementById('bpKick').textContent='New on the blog'+(P.date?' · '+fmt(P.date):'');document.getElementById('bpGo').href=P.url;
+ const busy=()=>{const t=document.getElementById('top'),e=document.querySelector('.entry'),sh=document.getElementById('sheet');
+  return (t&&t.hidden)||(e&&getComputedStyle(e).display!=='none')||(sh&&!sh.hidden)||document.body.classList.contains('sm-lock')||document.hidden};
+ function close(){box.hidden=true;document.body.classList.remove('noscroll');try{localStorage.setItem(key,P.url)}catch(e){}}
+ function show(){if(busy()){timer=setTimeout(show,4000);return}box.hidden=false;document.body.classList.add('noscroll');try{localStorage.setItem(key,P.url)}catch(e){}}
+ let timer=setTimeout(show,10000);
+ box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-bpclose]')||e.target.closest('#bpGo'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+})();
 // ---------- service sheets (pop-ups) ----------
 (function(){
  const sh=document.getElementById('sheet'),src=document.getElementById('sheetSrc');if(!sh||!src)return;
