@@ -36,6 +36,7 @@ def stars(t):
         if part == '*': out += '</em>' if on else '<em>'; on = not on
         else: out += part
     return out + ('</em>' if on else '')
+SITENAV = '<nav class="sitenav" aria-label="The Audio Box"><a href="/">Home</a><a href="/#spotlight">Spotlights</a><a href="/#services">Services</a><a href="/#blog">Blog</a></nav>'
 plain = lambda t: str(t or '').replace('*', '')
 
 def fmt_date(iso):
@@ -92,7 +93,7 @@ def article(d, spots):
     preview = '' if live else '<div class="pv">Preview for approval. This page isn’t public on the TAB Press page yet.</div>'
     h = HEAD.format(title=E(f'{plain(d["title"])} | TAB Press'), desc=E(d.get('standfirst')), robots='' if live else '<meta name="robots" content="noindex,nofollow">',
                     ogtype='article', ogt=E(plain(d['title'])), img=E(f'{SITE}/{d["photo"]}'), url=E(SITE + path), cls='art')
-    page = f'''{h}{preview}<header class="hero" style="--ph:url('/{E(d['photo'])}');--pos:{E(d.get('pos', '50% 20%'))}"><div class="top">{LOGO}<a class="all" href="/press/">All write-ups</a></div>
+    page = f'''{h}{preview}<header class="hero" style="--ph:url('/{E(d['photo'])}');--pos:{E(d.get('pos', '50% 20%'))}"><div class="top">{LOGO}{SITENAV}</div><div class="subnav"><a href="/press/">&larr; All write-ups</a></div>
 <div class="in"><span class="kick">TAB Press · {E(d.get('kicker', 'New music'))}</span><h1>{stars(d['title'])}</h1><p class="s">{E(d.get('standfirst'))}</p></div></header>
 <main class="wrap"><div class="meta"><span>{E(meta)}</span><button type="button" class="share" data-share>Share</button></div>
 <article class="body">{''.join(blocks)}</article>{listen}{spot}
@@ -106,7 +107,7 @@ def index(items):
     leadh = f'''<a class="lead" href="/press/{E(lead['slug'])}.html" style="--ph:url('/{E(lead['photo'])}');--pos:{E(lead.get('pos', '50% 20%'))}"><span class="in"><span class="kick">Latest · {E(lead.get('kicker', 'New music'))} · {E(fmt_date(lead['date']))}</span><b>{stars(lead['title'])}</b><small>{E(lead.get('standfirst'))}</small><span class="go">Read the write-up →</span></span></a>''' if lead else '<p class="empty">The first write-ups land soon.</p>'
     mail = 'mailto:theaudiobox.pr@gmail.com?subject=' + 'TAB%20Press%20write-up%20request' + '&body=' + re.sub(' ', '%20', 'Artist name:%0AInstagram:%0ARelease title:%0ARelease date:%0ALink to the music (private link is fine):%0A%0APlease attach your EPK, press photos and any info about the release.')
     h = HEAD.format(title='TAB Press | The Audio Box', desc='Write-ups on new music from independent artists, by The Audio Box.', robots='', ogtype='website', ogt='TAB Press', img=E(f'{SITE}/{lead["photo"]}' if lead else f'{SITE}/og.jpg'), url=SITE + '/press/', cls='idx')
-    return f'''{h}<header class="itop"><div class="top">{LOGO}<a class="all" href="/">theaudiobox.co.uk</a></div>
+    return f'''{h}<header class="itop"><div class="top">{LOGO}{SITENAV}</div>
 <div class="mast"><h1>TAB <em>Press</em></h1><p>Write-ups on new music from independent artists. Releases, projects and the stories behind them.</p></div></header>
 <main class="wrap wide">{leadh}{f'<h2 class="sec">More write-ups</h2><div class="grid">{"".join(card(d) for d in rest)}</div>' if rest else ''}
 <section class="request" id="request"><div><span class="kick">Request a write-up</span><h2>Got a release coming?</h2><p>Send us your EPK, press photos and the details of your release or project. If it’s a fit, we’ll write it up, send it to you to approve, and publish it here and on our Instagram.</p></div><a class="btn" href="{mail}">Request a write-up</a></section></main>{FOOT}'''

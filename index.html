@@ -1191,7 +1191,7 @@ window.addEventListener('scroll',upd,{passive:true});document.addEventListener('
 (function(){
  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
  const main=document.getElementById('top'),clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
- const KEEP=['packages','services','spotlight','spotlights-feature','subscribe','join'];
+ const KEEP=['packages','services','spotlight','spotlights-feature','subscribe','join','blog'];
  const h=location.hash.slice(1),el=h&&document.getElementById(h);
  if(el&&main&&main.contains(el)){if(KEEP.includes(h)){const go=()=>setTimeout(()=>{el.scrollIntoView();clean()},50);document.readyState==='complete'?go():addEventListener('load',go)}else{clean();scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}}
  else if(!h){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}
