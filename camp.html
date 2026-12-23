@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apply: TAB Writing Camp · The Audio Box</title>
-<meta name="description" content="Apply for the TAB Writing Camp: a weekend of writing and production at Studio 250 in the Forest of Dean. Open to creatives across the UK, 18+.">
+<title>Apply: Out The Box · The Audio Box</title>
+<meta name="description" content="Apply for Out The Box, our songwriting camp: a weekend of writing and production at Studio 250 in the Forest of Dean. Open to creatives across the UK, 18+.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Apply: TAB Writing Camp">
+<meta property="og:title" content="Apply: Out The Box">
 <meta property="og:description" content="A weekend of writing and production at Studio 250, Forest of Dean. Eight places.">
 <meta property="og:image" content="https://theaudiobox.co.uk/og.jpg">
 <meta name="theme-color" content="#0B0A09"><link rel="icon" href="assets/tab-icon.svg" type="image/svg+xml">
@@ -56,7 +56,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.55}
 footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font:500 10px Unbounded,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style></head><body><div class="wrap">
-<header><a href="/"><img src="assets/tab-logo-white.svg" alt="The Audio Box"></a><span>WRITING CAMP</span></header>
+<header><a href="/"><img src="assets/tab-logo-white.svg" alt="The Audio Box"></a><span>OUT THE BOX</span></header>
 
 <h1>Leave London.<br><em>Make music.</em></h1>
 <p class="lead">A weekend of writing and production at Studio 250 in the Forest of Dean. Eight creatives, two engineers, lakes and forest outside the door. What we make gets released, written up in TAB Press and played at the next TAB event.</p>
@@ -146,12 +146,12 @@ $('app').addEventListener('submit',function(ev){
  if(!v('bring')){$('e3').textContent='Tell us what you\'d bring to the room.';$('bring').focus();return}
  if(!$('adult').checked){$('e3').textContent='The camp is for 18 and over.';$('adult').focus();return}
  if(!$('avail').checked){$('e3').textContent='Tick the box if you can make the weekend.';$('avail').focus();return}
- text='TAB WRITING CAMP APPLICATION\n\nName: '+v('name')+'\nGroup: '+g+'\nWhat I do: '+v('role')+'\nInstagram: '+v('ig')+'\nBased in: '+v('town')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+' (on TAB Weekly)\nWork: '+v('link')+(v('link2')?'\nAlso: '+v('link2'):'')+
+ text='OUT THE BOX APPLICATION\n\nName: '+v('name')+'\nGroup: '+g+'\nWhat I do: '+v('role')+'\nInstagram: '+v('ig')+'\nBased in: '+v('town')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+' (on TAB Weekly)\nWork: '+v('link')+(v('link2')?'\nAlso: '+v('link2'):'')+
   '\n\nWhy I want to come:\n'+v('why')+'\n\nWhat I want to walk away with:\n'+v('goal')+'\n\nWhat I\'d bring:\n'+v('bring')+
   '\n\nCan make the weekend: yes · 18+: yes · Happy to be filmed: '+($('content').checked?'yes':'no');
  var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
  $('waBtn').href=wa;
- $('mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Writing Camp application: '+v('name'))+'&body='+encodeURIComponent(text);
+ $('mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Out The Box application: '+v('name'))+'&body='+encodeURIComponent(text);
  $('app').style.display='none';$('done').style.display='block';$('done').focus();window.scrollTo(0,0);
  window.open(wa,'_blank','noopener');
 });
